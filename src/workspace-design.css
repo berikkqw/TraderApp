@@ -1,0 +1,216 @@
+/* Workspace design: quiet navigation, clear hierarchy, color reserved for data. */
+:root, [data-theme="night"] {
+  --surface-sidebar: #0d0e10;
+  --surface-card: #131518;
+  --surface-elevated: #1d2024;
+  --border-default: #2a2d32;
+  --text-primary: #f0f1f2;
+  --text-secondary: #a5aab2;
+  --text-muted: #858c97;
+  --accent-primary: #edf0f4;
+  --accent-ink: #131518;
+  --positive: #7dccaa;
+  --negative: #ed8b88;
+  --warning: #e4bb70;
+  --blue: #90b6e3;
+  --card-shadow: 0 2px 8px #00000012;
+}
+[data-theme="day"] {
+  --surface-sidebar: #f7f7f5;
+  --surface-card: #ffffff;
+  --surface-elevated: #eeefed;
+  --border-default: #dedfdd;
+  --text-primary: #22262c;
+  --text-secondary: #5d646e;
+  --text-muted: #6f7680;
+  --accent-primary: #252b33;
+  --accent-ink: #ffffff;
+  --positive: #207456;
+  --negative: #b43e3e;
+  --warning: #8a620d;
+  --blue: #376994;
+  --card-shadow: 0 2px 8px #22262c04;
+}
+
+/* A continuous rail and toolbar leave the main content visually separate. */
+.workspace-sidebar-slot { margin: 0; width: 76px; }
+.workspace-sidebar-slot.is-pinned { width: 232px; }
+html.theme-ready aside.workspace-sidebar, aside.workspace-sidebar {
+  width: 76px; border: 0; border-right: 1px solid var(--border-default);
+  border-radius: 0; background: var(--surface-sidebar); box-shadow: none;
+}
+html.theme-ready aside.workspace-sidebar.is-expanded, aside.workspace-sidebar.is-expanded { width: 232px; }
+aside.workspace-sidebar.is-floating.is-expanded { box-shadow: 12px 0 36px #0002; }
+.workspace-brand { height: 83px; min-height: 83px; padding: 0 19px; gap: 12px; }
+.workspace-brand-mark { width: 36px; height: 36px; border-radius: 11px; }
+.workspace-brand-label { min-width: 150px; }
+.workspace-brand-label p { letter-spacing: .04em; }
+.workspace-nav-scroll { padding: 0 12px; }
+.workspace-nav-group + .workspace-nav-group { margin-top: 14px; }
+.workspace-group-label { height: 26px; font-size: 9px; letter-spacing: .1em; }
+.workspace-nav-item { height: 39px; padding: 0 15px; gap: 12px; border: 0; border-radius: 9px; font-size: 12px; }
+.workspace-nav-item.is-active { background: var(--surface-elevated); color: var(--text-primary); }
+.workspace-nav-item.is-active::before { content: ''; position: absolute; left: 0; width: 3px; height: 16px; border-radius: 3px; background: var(--text-primary); }
+.workspace-nav-dot { width: 4px; height: 4px; opacity: .6; }
+.workspace-nav-settings { margin: auto 12px 0; padding-top: 10px; }
+.workspace-sidebar-footer { height: 59px; min-height: 59px; padding: 0 20px; }
+.workspace-footer-label { min-width: 105px; font-size: 10px; }
+.workspace-footer-label > span:last-child { display: none; }
+.workspace-pin { border-radius: 9px; }
+.workspace-topbar {
+  margin: 0; min-height: 76px; padding: 12px 24px; border: 0;
+  border-bottom: 1px solid var(--border-default); border-radius: 0;
+  background: var(--surface-app); box-shadow: none; gap: 12px;
+}
+.workspace-topbar-account { border: 0; background: var(--surface-card); border-radius: 10px; padding: 5px 9px; box-shadow: none; }
+.workspace-topbar-account .prism-select { width: 166px; max-width: 166px; }
+.workspace-topbar-controls { gap: 9px; }
+.workspace-topbar .theme-select, .workspace-topbar .topbar-language { background: transparent; border-color: transparent; min-height: 36px; }
+.workspace-topbar .theme-select { width: 120px; }
+.workspace-topbar .topbar-language { width: 108px; }
+.workspace-topbar .topbar-settings { border-color: transparent; background: transparent; width: 36px; height: 36px; }
+.workspace-topbar .topbar-settings:hover { background: var(--surface-elevated); }
+.workspace-content { max-width: 1560px; padding: 26px 28px 40px; }
+.workspace-heading-block { margin-bottom: 24px; }
+.workspace-page-heading { margin-bottom: 18px; align-items: center; }
+.workspace-heading-identity { display: flex; align-items: center; gap: 13px; }
+.workspace-heading-icon { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--border-default); border-radius: 13px; background: var(--surface-card); }
+.workspace-eyebrow { font-size: 10px; color: var(--text-secondary); margin-bottom: 3px; letter-spacing: .055em; }
+.workspace-page-heading h1 { font-size: 26px; font-weight: 600; letter-spacing: -.045em; line-height: 1.2; }
+.workspace-page-heading > .compact-info { max-width: 42%; }
+.workspace-section-tabs { display: flex; gap: 22px; overflow-x: auto; border-bottom: 1px solid var(--border-default); }
+.workspace-section-tabs button { position: relative; display: flex; align-items: center; gap: 8px; padding: 10px 1px 14px; color: var(--text-secondary); font-size: 12px; flex-shrink: 0; }
+.workspace-section-tabs button:hover { color: var(--text-primary); }
+.workspace-section-tabs button[aria-current="page"] { color: var(--text-primary); font-weight: 600; }
+.workspace-section-tabs button[aria-current="page"]::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: var(--text-primary); border-radius: 2px; }
+.workspace-section-tabs button:focus-visible { outline-offset: -3px; }
+
+/* Shared cards and controls apply to every module and its dialogs. */
+.prism-card { border: 1px solid var(--border-default); border-radius: 16px; background: var(--surface-card); box-shadow: var(--card-shadow); }
+.prism-card-hud::before, .prism-card-hud::after { display: none; }
+.prism-card-header { padding: 19px 20px 0; gap: 12px; align-items: center; }
+.prism-card-title { font-size: 13px; font-weight: 600; letter-spacing: -.01em; }
+.prism-card-header + .p-5 { padding: 18px 20px 20px; }
+.prism-button { min-height: 35px; border-radius: 9px; font-weight: 500; box-shadow: none; }
+.prism-button-primary { font-weight: 600; }
+.prism-button-ghost { border-color: transparent; }
+.prism-button:not(:disabled):active { transform: translateY(1px); }
+.prism-input { border-radius: 9px; background: var(--surface-app); min-height: 36px; }
+.prism-input:focus { border-color: var(--text-secondary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--text-secondary) 10%, transparent); }
+.prism-segmented { border: 1px solid var(--border-default); border-radius: 10px; padding: 3px; gap: 3px; background: var(--surface-app); }
+.prism-segment { border-radius: 7px; min-height: 30px; padding: 6px 12px; font-size: 11px; }
+.prism-segment[aria-pressed="true"], .prism-segment[aria-selected="true"] { background: var(--surface-elevated); color: var(--text-primary); box-shadow: 0 1px 3px #0001; }
+[role="tablist"].prism-segmented { background: transparent; border: 0; border-bottom: 1px solid var(--border-default); border-radius: 0; padding: 0; gap: 14px; }
+[role="tablist"] .prism-segment { border-radius: 0; padding: 10px 3px; border-bottom: 2px solid transparent; }
+[role="tablist"] .prism-segment[aria-selected="true"] { border-bottom-color: var(--text-primary); background: transparent; box-shadow: none; }
+.prism-pill { border-radius: 6px; font-size: 9px; padding: 3px 7px; }
+.compact-info > summary { border-color: transparent; background: transparent; padding: 4px 6px; font-size: 10px; }
+.compact-info > summary:hover { background: var(--surface-elevated); }
+.compact-info-body { font-size: 12px; line-height: 1.7; }
+[role="dialog"] { border-radius: 18px; }
+[role="dialog"] .prism-input { background: var(--surface-app); }
+
+/* Trading data stays prominent; help and decoration stay quieter. */
+[data-testid="all-accounts"] { padding: 18px 20px; background: transparent; box-shadow: none; }
+[data-testid="all-accounts"] button { padding: 14px; border-radius: 10px; background: var(--surface-card); }
+[data-testid="all-accounts"] button:hover { background: var(--surface-elevated); }
+.account-choice { border-radius: 14px; padding: 18px; gap: 14px; box-shadow: none; }
+.account-choice[aria-pressed="true"] { border-color: var(--text-secondary); background: var(--surface-elevated); box-shadow: none; }
+.account-choice-value strong { font-size: 25px; letter-spacing: -.045em; }
+.account-choice-footer { border-top-style: dashed; }
+.journal-analytics { gap: 18px; }
+.journal-ring strong { letter-spacing: -.04em; }
+.journal-daily-row { min-height: 32px; font-size: 11px; }
+.journal-daily-track span { border-radius: 3px; }
+.journal-table th { padding: 12px 16px; background: var(--surface-app); font-size: 10px; letter-spacing: .035em; }
+.journal-table td { padding: 14px 16px; }
+.journal-table tbody tr:last-child td { border-bottom: 0; }
+.journal-table tbody tr:hover { background: color-mix(in srgb, var(--surface-elevated) 55%, transparent); }
+.journal-result { border: 0; border-radius: 5px; padding: 3px 6px; }
+.journal-gallery { gap: 16px; }
+.journal-trade-card { border-radius: 13px; transition: border-color 150ms ease, transform 150ms ease; }
+.journal-trade-card:hover { transform: translateY(-2px); }
+.journal-trade-meta { padding: 15px; }
+.journal-trade-cover { height: 155px; }
+.journal-filters { padding: 10px 14px; border: 1px solid var(--border-default); border-radius: 10px; }
+.calendar-controls { padding: 12px 14px; border: 1px solid var(--border-default); border-radius: 12px; background: var(--surface-card); }
+[data-testid="calendar-grid"] > button { min-height: 142px!important; }
+[data-testid="calendar-grid"] > button > div:nth-child(2) { border: 0; border-radius: 7px; }
+[data-testid="strategy-list-item"] { border-radius: 10px!important; border-color: transparent; padding: 12px; }
+[data-testid="strategy-list-item"][aria-pressed="true"] { background: var(--surface-elevated); border-color: var(--border-default); }
+[data-testid="strategy-checklist-rule"] { border: 0; border-bottom: 1px solid var(--border-default); background: transparent; border-radius: 0; padding: 12px 0; }
+.signal-face { border-radius: 16px; padding: 20px; box-shadow: var(--card-shadow); }
+.signal-card-rotor { height: 360px; }
+.analysis-add-market { padding: 14px 18px; }
+.analysis-add-market label { display: flex; flex-direction: column; gap: 6px; font-size: 10px; color: var(--text-secondary); }
+.analysis-add-market .prism-select { min-width: 125px; color: var(--text-primary); font-size: 12px; }
+.analysis-sound-settings { border: 1px solid var(--border-default); border-radius: 12px; padding: 13px 16px; }
+.analysis-sound-settings > summary, .strategy-description > summary { cursor: pointer; font-size: 12px; color: var(--text-secondary); }
+.signal-face h3 { font-size: 23px; letter-spacing: -.04em; }
+.signal-face > .prism-button:last-child { background: transparent; border-color: var(--border-default); font-size: 11px; min-height: 34px; }
+main[data-page="settings"] .prism-card { margin-top: 18px; }
+main[data-page="settings"] .prism-card > .border-b { background: color-mix(in srgb, var(--surface-elevated) 25%, transparent); }
+
+@media (max-width: 1100px) {
+  .workspace-content { padding: 22px 20px 32px; }
+  .workspace-topbar { padding: 10px 18px; }
+  .workspace-topbar-controls { gap: 7px; }
+  .workspace-topbar-account .prism-select { width: 150px; max-width: 150px; }
+}
+@media (max-width: 980px) {
+  .workspace-sidebar-slot.is-pinned, html.theme-ready aside.workspace-sidebar.is-expanded, aside.workspace-sidebar.is-expanded { width: 220px; }
+  .workspace-section-tabs { gap: 18px; }
+  .workspace-page-heading h1 { font-size: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .journal-trade-card, .workspace-sidebar-slot, .workspace-section-tabs button { transition: none; }
+  .journal-trade-card:hover, .prism-button:not(:disabled):active { transform: none; }
+}
+/* Bottom primary navigation. Children are rendered only by the active section. */
+.workspace-shell { padding-bottom: 80px; }
+.workspace-dock { position:fixed; z-index:35; bottom:14px; left:50%; transform:translateX(-50%); display:flex; align-items:center; gap:8px; padding:7px 10px; border:1px solid var(--border-default); border-radius:20px; background:color-mix(in srgb,var(--surface-card) 95%,transparent); box-shadow:0 8px 28px #0003; backdrop-filter:blur(16px); }
+.workspace-dock > button { position:relative; display:grid; place-items:center; width:48px; height:44px; border-radius:13px; color:var(--text-secondary); }
+.workspace-dock > button:hover, .workspace-dock > button[aria-current="page"] { color:var(--text-primary); background:var(--surface-elevated); }
+.workspace-dock > button[aria-current="page"]::after { content:''; position:absolute; bottom:4px; width:4px; height:4px; border-radius:50%; background:var(--text-primary); }
+.dock-tooltip { visibility:hidden; opacity:0; position:absolute; bottom:calc(100% + 18px); left:50%; transform:translateX(-50%); white-space:nowrap; border:1px solid var(--border-default); background:var(--surface-card); color:var(--text-primary); padding:6px 10px; border-radius:8px; font-size:11px; pointer-events:none; }
+.workspace-dock button:hover .dock-tooltip, .workspace-dock button:focus-visible .dock-tooltip { visibility:visible; opacity:1; }
+.workspace-content { padding-top:22px; max-width:1560px; }
+.workspace-heading-icon { display:none; }
+.workspace-page-heading { margin-bottom:12px; }
+.workspace-page-heading h1 { font-size:23px; }
+.workspace-heading-block { margin-bottom:18px; }
+.workspace-section-tabs button { font-size:11px; padding-bottom:10px; }
+.compact-info { display:inline-flex; vertical-align:middle; position:relative; }
+.compact-info > button { display:grid; place-items:center; width:26px; height:26px; border-radius:8px; color:var(--text-secondary); }
+.compact-info > button:hover { background:var(--surface-elevated); color:var(--text-primary); }
+.info-flyout { position:fixed; z-index:80; width:min(340px,calc(100vw - 24px)); max-height:40vh; overflow:auto; padding:14px; border:1px solid var(--border-default); border-radius:12px; background:var(--surface-card); color:var(--text-secondary); box-shadow:0 8px 30px #0003; font:12px/1.7 var(--font-sans); }
+.portfolio-hero { padding:12px 0!important; border:0!important; background:transparent!important; min-height:0!important; }
+.portfolio-hero h2 { font-size:14px; }
+.portfolio-provider { padding:12px!important; gap:0!important; border-radius:12px!important; }
+.portfolio-provider > p { display:none; }
+[role="dialog"] [data-testid="signal-archive"] { padding:0; border:0; background:transparent; box-shadow:none; }
+@media(prefers-reduced-motion:reduce){.workspace-dock *{transition:none}}
+
+/* Small account selectors; full ledgers and currency tables live in account details. */
+[data-testid="all-accounts"] { padding: 14px 16px; }
+.account-summary-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:10px; align-items:start; }
+[data-testid="all-accounts"] .account-summary-card { display:flex; flex-direction:column; gap:10px; min-width:0; min-height:138px; padding:12px 14px; text-align:left; border:1px solid var(--border-default); border-radius:10px; background:var(--surface-card); }
+[data-testid="all-accounts"] .account-summary-card[aria-pressed="true"] { border-color:var(--text-secondary); background:var(--surface-elevated); }
+.account-summary-card:focus-visible { outline:2px solid var(--text-primary); outline-offset:3px; }
+.account-summary-heading { display:flex; align-items:center; gap:8px; min-width:0; }
+.account-summary-heading .portfolio-brand.is-compact { display:grid; place-items:center; flex-shrink:0; width:30px; height:30px; border-radius:8px; }
+.account-summary-heading .portfolio-brand.is-compact svg, .account-summary-heading .portfolio-brand.is-compact .portfolio-binance-symbol { width:20px; height:20px; }
+.account-summary-heading .portfolio-brand-bybit.is-compact { width:42px; }
+.account-summary-heading .portfolio-bybit-wordmark { max-width:38px; }
+.account-summary-name { display:flex; flex:1; min-width:0; flex-direction:column; gap:2px; }
+.account-summary-name strong { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:13px; font-weight:600; }
+.account-summary-name > span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:10px; color:var(--text-secondary); }
+.account-summary-arrow { flex-shrink:0; color:var(--text-secondary); opacity:.6; }
+.account-summary-balances { display:flex; flex-direction:column; gap:3px; }
+.account-summary-balance { display:flex; align-items:baseline; gap:8px; font-size:13px; font-variant-numeric:tabular-nums; }
+.account-summary-label { min-width:44px; font-size:10px; color:var(--text-secondary); }
+.account-summary-balance strong { font-weight:500; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.account-summary-primary { font-size:19px; line-height:1.3; font-weight:600; font-variant-numeric:tabular-nums; }
+.account-summary-footer { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:auto; font-size:10px; font-variant-numeric:tabular-nums; }
+.account-summary-footer time { color:var(--text-secondary); white-space:nowrap; }
+.account-summary-more { display:inline-block; margin-left:4px; color:var(--text-secondary); font-size:10px; }

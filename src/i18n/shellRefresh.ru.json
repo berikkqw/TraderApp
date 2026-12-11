@@ -1,0 +1,15 @@
+{
+  "pinSidebar": "Закрепить меню",
+  "unpinSidebar": "Включить автоскрытие меню",
+  "sidebarAutoHide": "Автоскрытие",
+  "sidebarPinned": "Меню закреплено",
+  "navigationHint": "Ваше рабочее пространство",
+  "groups": {
+    "overview": "Обзор",
+    "planning": "Подготовка",
+    "market": "Рынок",
+    "review": "Разбор торговли"
+  },
+  "expandTools": "Открыть параметры панели",
+  "collapseTools": "Скрыть параметры панели"
+}

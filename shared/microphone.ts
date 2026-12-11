@@ -1,0 +1,5 @@
+export const microphoneText = {
+  kk: { title: 'Микрофонға рұқсат', message: 'TraderApp сөзіңізді мәтінге айналдыру үшін микрофонды қолдансын ба?', local: 'Дауыс осы компьютерде Whisper арқылы танылады. Жазба файлға сақталмайды.', cloud: 'Дауыс OpenAI-ға тану үшін жіберіледі. API ақысы алынуы мүмкін. Жазба қолданбада сақталмайды.', allow: 'Рұқсат беру', cancel: 'Болдырмау' },
+  ru: { title: 'Доступ к микрофону', message: 'Разрешить TraderApp использовать микрофон для ввода речи?', local: 'Whisper распознаёт речь на этом компьютере. Запись не сохраняется в файл.', cloud: 'Аудио отправляется в OpenAI для распознавания. Возможна оплата API. Приложение не сохраняет запись.', allow: 'Разрешить', cancel: 'Отмена' },
+  en: { title: 'Microphone access', message: 'Allow TraderApp to use the microphone for speech input?', local: 'Whisper recognizes speech on this computer. Recordings are not saved to files.', cloud: 'Audio is sent to OpenAI for recognition. API charges may apply. The app does not save recordings.', allow: 'Allow', cancel: 'Cancel' },
+};

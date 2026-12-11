@@ -1,0 +1,15 @@
+{
+  "pinSidebar": "Мәзірді бекіту",
+  "unpinSidebar": "Мәзірді автоматты жасыру",
+  "sidebarAutoHide": "Автоматты жасыру",
+  "sidebarPinned": "Мәзір бекітілген",
+  "navigationHint": "Жеке жұмыс кеңістігіңіз",
+  "groups": {
+    "overview": "Шолу",
+    "planning": "Дайындық",
+    "market": "Нарық",
+    "review": "Сауданы талдау"
+  },
+  "expandTools": "Панель параметрлерін ашу",
+  "collapseTools": "Панель параметрлерін жасыру"
+}

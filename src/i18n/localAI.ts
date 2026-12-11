@@ -1,0 +1,51 @@
+export const localEn = {
+  pull:'Download Qwen3', chatDownloading:'Downloading answer model…', downloadChoice:'Model to download', lightHelp:'The 4B model requires several GB of memory. Review its explanations and action drafts; local AI can make mistakes.',
+  title:'Free local assistant', description:'Ollama answers + Whisper speech recognition + your computer’s voice. No API key or per-request charge. Models are downloaded once; processing uses your computer.',
+  ready:'running', offline:'not connected', installed:'installed', missing:'not installed', modelReady:'Downloaded speech models', guide:'Setup instructions',
+  python:'Install 64-bit Python 3.13 from python.org with the Python launcher. Restart TraderApp after installation.',
+  ollama:'Install and start Ollama from ollama.com, then use Download Qwen3 below. Alternatively, run in Terminal:',
+  installHelp:'Press Install voice engine, then Download speech model. These buttons download Python packages and model weights; audio is not uploaded.',
+  enableHelp:'Select models and enable free mode. Save a name and enable microphone/name listening under Character & voice. Start listening in the chat; it starts paused on each launch.',
+  install:'Install voice engine', refresh:'Check again', voiceModel:'Local speech model', accurate:'better accuracy · ~500 MB', fast:'faster · ~150 MB', download:'Download speech model',
+  installing:'Installing voice engine…', downloading:'Downloading speech model…', cancel:'Cancel', chatModel:'Installed Ollama model', use:'Use free local mode',
+  limits:'Speech can be misrecognized. Check action drafts before saving. CPU speed affects response time. Kazakh pronunciation depends on installed voices. No paid fallback. Live market data still needs the internet.',
+  speechProvider:'Speech recognition', local:'Whisper · local · free', cloud:'OpenAI · paid API',
+  privacy:'In local mode, microphone audio stays on this computer and is not saved. Name listening processes ambient speech locally. It pauses during replies. In OpenAI mode, speech is sent to OpenAI and API charges apply. Enable only with the consent of people nearby.',
+  microphone:'Enable voice input', micHelp:'Press Speak and finish to review the text, or enable name listening. Local Whisper needs downloaded models, not an API key. Recordings last at most 60 seconds and are not saved.',
+  setup:'Set a name, enable the microphone, and prepare local Whisper or configure the selected speech API.',
+};
+export const localRu:typeof localEn = {
+  pull:'Скачать Qwen3', chatDownloading:'Скачиваем модель ответов…', downloadChoice:'Какую модель скачать', lightHelp:'Модели 4B нужно несколько ГБ памяти. Проверяйте объяснения и черновики команд: локальный ИИ может ошибаться.',
+  title:'Бесплатный локальный помощник', description:'Ответы Ollama + распознавание Whisper + голос компьютера. Без API-ключа и оплаты запросов. Модели скачиваются один раз; обработка идёт на компьютере.',
+  ready:'работает', offline:'нет подключения', installed:'установлен', missing:'не установлен', modelReady:'Скачанные речевые модели', guide:'Как настроить',
+  python:'Установи Python 3.13 x64 с python.org вместе с Python launcher. После установки перезапусти TraderApp.',
+  ollama:'Установи и запусти Ollama с ollama.com, затем нажми «Скачать Qwen3» ниже. Также можно выполнить в терминале:',
+  installHelp:'Нажми «Установить распознавание», затем «Скачать речевую модель». Кнопки скачивают Python-пакеты и модель; аудио не отправляется.',
+  enableHelp:'Выбери модели и включи бесплатный режим. Сохрани имя, разреши микрофон и вызов по имени в разделе «Персонаж и голос». В чате включи прослушивание: после запуска оно выключено.',
+  install:'Установить распознавание', refresh:'Проверить снова', voiceModel:'Речевая модель', accurate:'точнее · ~500 МБ', fast:'быстрее · ~150 МБ', download:'Скачать речевую модель',
+  installing:'Устанавливаем распознавание…', downloading:'Скачиваем речевую модель…', cancel:'Отмена', chatModel:'Установленная модель Ollama', use:'Включить бесплатный режим',
+  limits:'Распознавание может ошибаться — проверяй черновик перед сохранением. Скорость зависит от компьютера. Казахское произношение зависит от установленных голосов. Платный резерв не используется. Рыночным данным нужен интернет.',
+  speechProvider:'Распознавание речи', local:'Whisper · локально · бесплатно', cloud:'OpenAI · платный API',
+  privacy:'В локальном режиме аудио остаётся на компьютере и не сохраняется. При вызове по имени окружающая речь распознаётся локально. Во время ответов микрофон приостанавливается. В режиме OpenAI речь отправляется в OpenAI и оплачивается через API. Включай с согласия людей рядом.',
+  microphone:'Включить голосовой ввод', micHelp:'Нажми «Говорить», заверши запись и проверь текст или включи вызов по имени. Локальному Whisper нужны скачанные модели, ключ API не требуется. До 60 секунд; записи не сохраняются.',
+  setup:'Задай имя, включи микрофон и подготовь локальный Whisper либо настрой выбранный речевой API.',
+};
+export const localKk:typeof localEn = {
+  pull:'Qwen3 жүктеу', chatDownloading:'Жауап моделі жүктеліп жатыр…', downloadChoice:'Жүктейтін модель', lightHelp:'4B моделіне бірнеше ГБ жад керек. Түсіндірулер мен пәрмен жобаларын тексеріңіз: жергілікті AI қателесуі мүмкін.',
+  title:'Тегін жергілікті көмекші', description:'Ollama жауабы + Whisper дауыс тануы + компьютер дауысы. API кілті де, әр сұрауға төлем де керек емес. Модельдер бір рет жүктеледі, өңдеу компьютерде жүреді.',
+  ready:'жұмыс істеп тұр', offline:'қосылмаған', installed:'орнатылған', missing:'орнатылмаған', modelReady:'Жүктелген дауыс модельдері', guide:'Қалай баптаймын',
+  python:'python.org сайтынан Python 3.13 x64 пен Python launcher орнат. Содан кейін TraderApp-ты қайта аш.',
+  ollama:'ollama.com сайтынан Ollama орнатып, іске қос та төмендегі «Qwen3 жүктеу» батырмасын бас. Немесе терминалда орында:',
+  installHelp:'«Дауыс тануды орнат», кейін «Дауыс моделін жүктеу» батырмасын бас. Python пакеттері мен модель жүктеледі, аудио жіберілмейді.',
+  enableHelp:'Модельдерді таңдап, тегін режимді қос. «Персонаж және дауыс» бөлімінде атын сақтап, микрофон мен атымен шақыруға рұқсат бер. Чатта тыңдауды қос: әр іске қосқанда ол өшірулі тұрады.',
+  install:'Дауыс тануды орнат', refresh:'Қайта тексеру', voiceModel:'Дауыс моделі', accurate:'дәлірек · ~500 МБ', fast:'жылдамырақ · ~150 МБ', download:'Дауыс моделін жүктеу',
+  installing:'Дауыс тану орнатылып жатыр…', downloading:'Дауыс моделі жүктеліп жатыр…', cancel:'Тоқтату', chatModel:'Орнатылған Ollama моделі', use:'Тегін жергілікті режимді қосу',
+  limits:'Дауыс қате танылуы мүмкін: сақтар алдында жоспарды тексер. Жылдамдығы компьютерге байланысты. Қазақша дыбыстау орнатылған дауыстарға байланысты. Ақылы сервиске автоматты ауыспайды. Нарық деректеріне интернет керек.',
+  speechProvider:'Дауыс тану', local:'Whisper · компьютерде · тегін', cloud:'OpenAI · ақылы API',
+  privacy:'Жергілікті режимде аудио компьютерде қалып, файлға сақталмайды. Атымен шақырғанда айналадағы сөз жергілікті танылады. Жауап кезінде тыңдау тоқтайды. OpenAI режимінде сөз OpenAI-ға жіберіліп, API ақысы жұмсалады. Жаныңдағы адамдар келіскенде ғана қос.',
+  microphone:'Дауыспен енгізуді қосу', micHelp:'«Сөйлеу» батырмасын басып, жазуды аяқта да мәтінді тексер немесе атымен шақыруды қос. Жергілікті Whisper-ге жүктелген модельдер керек, API кілті қажет емес. Ең көбі 60 секунд; аудио сақталмайды.',
+  setup:'Атын жаз, микрофонды қос және жергілікті Whisper-ді дайында немесе таңдалған дауыс API-ын бапта.',
+};
+export const localErrorsEn = { TIMEOUT:'The operation took too long. Retry, or choose a smaller local model.', LOCAL_PYTHON_MISSING:'Python not found. Install Python 3.13 x64 with its launcher and restart TraderApp.', LOCAL_VOICE_MISSING:'Install the local voice engine in assistant settings.', LOCAL_MODEL_MISSING:'Download the selected Whisper model in assistant settings.', LOCAL_DOWNLOAD_FAILED:'Setup failed. Check Python, free disk space and internet, then retry.', LOCAL_VOICE_FAILED:'Local speech recognition stopped. Try a shorter recording or reinstall the voice engine.' };
+export const localErrorsRu = { TIMEOUT:'Операция заняла слишком много времени. Повтори или выбери меньшую локальную модель.', LOCAL_PYTHON_MISSING:'Python не найден. Установи Python 3.13 x64 с launcher и перезапусти TraderApp.', LOCAL_VOICE_MISSING:'Установи локальное распознавание в настройках помощника.', LOCAL_MODEL_MISSING:'Скачай выбранную модель Whisper в настройках помощника.', LOCAL_DOWNLOAD_FAILED:'Не удалось завершить установку. Проверь Python, место на диске и интернет, затем повтори.', LOCAL_VOICE_FAILED:'Распознавание остановилось. Попробуй короткую запись или переустанови речевой движок.' };
+export const localErrorsKk = { TIMEOUT:'Өңдеу тым ұзаққа созылды. Қайтала немесе шағын жергілікті модельді таңда.', LOCAL_PYTHON_MISSING:'Python табылмады. Python 3.13 x64 пен launcher орнатып, TraderApp-ты қайта аш.', LOCAL_VOICE_MISSING:'Көмекші баптауында жергілікті дауыс тануды орнат.', LOCAL_MODEL_MISSING:'Көмекші баптауында таңдалған Whisper моделін жүкте.', LOCAL_DOWNLOAD_FAILED:'Орнату аяқталмады. Python, дисктегі орын мен интернетті тексеріп, қайтала.', LOCAL_VOICE_FAILED:'Дауыс тану тоқтады. Қысқа жазбамен қайтала немесе дауыс тануды қайта орнат.' };

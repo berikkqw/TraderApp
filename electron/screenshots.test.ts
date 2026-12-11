@@ -1,0 +1,13 @@
+import { afterEach, beforeEach, expect, it } from 'vitest';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { ScreenshotStore } from './screenshots.js';
+let dir:string,store:ScreenshotStore;
+const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aZIcAAAAASUVORK5CYII=','base64');
+beforeEach(()=>{dir=mkdtempSync(path.join(tmpdir(),'traderapp-images-test-'));store=new ScreenshotStore(dir);});
+afterEach(()=>{if(path.dirname(dir)!==path.resolve(tmpdir())||!path.basename(dir).startsWith('traderapp-images-test-'))throw new Error('Unsafe cleanup');rmSync(dir,{recursive:true,force:true});});
+it('stores generated opaque PNG IDs and reads previews without exposing paths',()=>{const saved=store.save(png);expect(saved.id).toMatch(/\.png$/);expect(store.valid(saved.id)).toBe(true);expect(store.read({id:saved.id})).toEqual(saved);});
+it('keeps journal attachments separate from trade screenshots',()=>{const journal=new ScreenshotStore(dir,'journal-attachments');const saved=journal.save(png);expect(journal.valid(saved.id)).toBe(true);expect(store.valid(saved.id)).toBe(false);expect(journal.valid(store.save(png).id)).toBe(false);expect(()=>new ScreenshotStore(dir,'../escape' as 'journal-attachments')).toThrow('SCREENSHOT_INVALID');});
+it('rejects arbitrary paths, malformed requests and missing screenshots',()=>{for(const id of ['../secret.png','C:\\secret.png','x.png','00000000-0000-0000-0000-000000000000.png']){expect(store.valid(id)).toBe(false);expect(()=>store.read({id})).toThrow('SCREENSHOT_INVALID');}expect(()=>store.read({id:store.save(png).id,extra:1})).toThrow('SCREENSHOT_INVALID');});
+it('rejects oversize and non-PNG files',()=>{expect(()=>store.save(Buffer.alloc(10*1024*1024+1))).toThrow('SCREENSHOT_INVALID');expect(()=>store.save(Buffer.from('<svg onload="x"/>'))).toThrow('SCREENSHOT_INVALID');const saved=store.save(png);writeFileSync(path.join(dir,'trade-screenshots',saved.id),'not an image');expect(store.valid(saved.id)).toBe(false);});

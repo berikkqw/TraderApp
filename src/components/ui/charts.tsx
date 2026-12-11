@@ -1,0 +1,16 @@
+import { useId } from 'react';
+import { AreaChart as ReAreaChart, Area, BarChart as ReBarChart, Bar, LineChart as ReLineChart, Line, CartesianGrid, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
+import { EmptyState } from './primitives';
+import { chartColors } from './widgets';
+
+export interface ChartSeries { key: string; label: string; color?: string }
+export interface ChartProps { data: readonly Record<string, unknown>[]; xKey: string; series: readonly ChartSeries[]; height?: number; emptyLabel?: string; valueFormatter?(value: number): string; className?: string; label?: string }
+function ThemedChart({ kind, data, xKey, series, height = 220, emptyLabel, valueFormatter, className, label }: ChartProps & { kind: 'area' | 'bar' | 'line' }) {
+  const id = useId().replace(/:/g, '');
+  if (!data.length) return <EmptyState title={emptyLabel} className={className} />;
+  const Chart = kind === 'area' ? ReAreaChart : kind === 'bar' ? ReBarChart : ReLineChart;
+  return <div role="img" aria-label={label} className={className} style={{ minWidth: 0, width: '100%', height }}><ResponsiveContainer width="100%" height="100%" minWidth={0}><Chart data={data as Record<string, unknown>[]} margin={{ top: 12, right: 12, left: -16, bottom: 0 }}><defs>{series.map((item, i) => <linearGradient id={`${id}-${i}`} key={item.key} x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor={item.color ?? chartColors[i % chartColors.length]} stopOpacity={.25} /><stop offset="100%" stopColor={item.color ?? chartColors[i % chartColors.length]} stopOpacity={0} /></linearGradient>)}</defs><CartesianGrid vertical={false} stroke="var(--chart-grid)" strokeDasharray="3 5" /><XAxis dataKey={xKey} axisLine={false} tickLine={false} minTickGap={28} tick={{ fill: 'var(--color-secondary)', fontSize: 10, fontFamily: 'var(--font-mono)' }} /><YAxis axisLine={false} tickLine={false} tick={{ fill: 'var(--color-secondary)', fontSize: 10, fontFamily: 'var(--font-mono)' }} tickFormatter={valueFormatter} /><Tooltip contentStyle={{ background: 'var(--color-panel)', border: '1px solid var(--color-line)', borderRadius: 10, color: 'var(--color-foreground)', fontSize: 12 }} labelStyle={{ color: 'var(--color-secondary)' }} cursor={{ stroke: 'var(--color-secondary)' }} formatter={(value, name) => [typeof value === 'number' && valueFormatter ? valueFormatter(value) : value, name]} />{series.map((item, i) => kind === 'area' ? <Area key={item.key} name={item.label} dataKey={item.key} type="monotone" stroke={item.color ?? chartColors[i % chartColors.length]} strokeWidth={2} fill={`url(#${id}-${i})`} isAnimationActive={false} /> : kind === 'bar' ? <Bar key={item.key} name={item.label} dataKey={item.key} fill={item.color ?? chartColors[i % chartColors.length]} radius={[3,3,0,0]} maxBarSize={28} isAnimationActive={false} /> : <Line key={item.key} name={item.label} dataKey={item.key} type="monotone" stroke={item.color ?? chartColors[i % chartColors.length]} strokeWidth={2} dot={false} isAnimationActive={false} />)}</Chart></ResponsiveContainer></div>;
+}
+export function AreaChart(props: ChartProps) { return <ThemedChart {...props} kind="area" />; }
+export function BarChart(props: ChartProps) { return <ThemedChart {...props} kind="bar" />; }
+export function LineChart(props: ChartProps) { return <ThemedChart {...props} kind="line" />; }

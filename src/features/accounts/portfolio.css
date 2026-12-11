@@ -1,0 +1,40 @@
+.portfolio-hub { --portfolio-accent: var(--accent-primary); }
+.portfolio-hero { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 24px; overflow: hidden; padding: 18px 22px; border: 1px solid var(--border-default); border-radius: 18px; background: radial-gradient(ellipse at 90% 0%,color-mix(in srgb,var(--blue) 10%,transparent),transparent 55%),linear-gradient(120deg,var(--surface-card),var(--surface-app)); }
+.portfolio-hero-actions { display: flex; flex-shrink: 0; flex-direction: column; align-items: flex-end; gap: 9px; }
+.portfolio-hero::after { position: absolute; right: -55px; bottom: -135px; width: 330px; height: 330px; border: 1px solid color-mix(in srgb,var(--accent-primary) 10%,transparent); border-radius: 50%; content: ''; box-shadow: 0 0 0 35px color-mix(in srgb,var(--accent-primary) 3%,transparent),0 0 0 70px color-mix(in srgb,var(--accent-primary) 2%,transparent); pointer-events: none; }
+.portfolio-eyebrow { font-family: var(--font-mono); font-size: 10px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--text-secondary); }
+.portfolio-provider { position: relative; display: flex; min-width: 0; flex-direction: column; gap: 10px; overflow: hidden; padding: 14px 16px; border: 1px solid var(--border-default); border-radius: 16px; background: var(--surface-card); text-align: left; }
+.portfolio-provider::after { position: absolute; inset: auto 20px -1px; height: 3px; border-radius: 4px; background: var(--portfolio-accent); opacity: 0; content: ''; }
+.portfolio-provider:hover { border-color: color-mix(in srgb,var(--portfolio-accent) 45%,var(--border-default)); transform: translateY(-2px); }
+.portfolio-provider.is-selected { border-color: color-mix(in srgb,var(--portfolio-accent) 55%,var(--border-default)); background: linear-gradient(135deg,color-mix(in srgb,var(--portfolio-accent) 9%,var(--surface-card)),var(--surface-card)); box-shadow: 0 8px 30px color-mix(in srgb,var(--portfolio-accent) 6%,transparent); }
+.portfolio-provider.is-selected::after { opacity: 1; }
+.portfolio-provider-binance { --portfolio-accent: #e2b32a; }
+.portfolio-provider-bybit { --portfolio-accent: #e89a20; }
+.portfolio-provider-check { display: flex; height: 22px; width: 22px; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid var(--border-default); color: var(--text-muted); }
+.is-selected .portfolio-provider-check { background: var(--accent-primary); border-color: var(--accent-primary); color: var(--accent-ink); }
+.portfolio-brand { display: inline-flex; width: 64px; height: 48px; flex-shrink: 0; align-items: center; justify-content: center; border-radius: 12px; }
+.portfolio-brand-broker { color: var(--accent-primary); border: 1px solid color-mix(in srgb,var(--accent-primary) 22%,transparent); background: color-mix(in srgb,var(--accent-primary) 10%,transparent); }
+.portfolio-brand-binance { background: #161a1e; border: 1px solid #343431; }
+.portfolio-brand-bybit { width: 92px; background: #17181e; border: 1px solid #343431; }
+.portfolio-binance-symbol { width: 29px; height: 29px; }
+.portfolio-bybit-wordmark { width: 65px; height: 30px; padding-bottom: 4px; }
+.portfolio-brand.is-compact { width: 48px; height: 40px; border-radius: 10px; }
+.portfolio-brand-bybit.is-compact { width: 78px; }
+.portfolio-brand.is-compact .portfolio-binance-symbol { width: 24px; height: 24px; }
+.portfolio-account-surface { overflow: hidden; border: 1px solid var(--border-default); border-radius: 20px; background: var(--surface-card); }
+.portfolio-account-identity { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding: 16px 22px; border-bottom: 1px solid var(--border-default); background: linear-gradient(115deg,color-mix(in srgb,var(--accent-primary) 5%,transparent),transparent 65%); }
+.portfolio-metrics { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); }
+.portfolio-metric { min-width: 0; padding: 16px 22px; }
+.portfolio-metric + .portfolio-metric { border-left: 1px solid var(--border-default); }
+.portfolio-metric-value { display: block; margin-top: 12px; overflow-wrap: anywhere; font-family: var(--font-mono); font-size: clamp(17px,1.6vw,26px); letter-spacing: -.04em; line-height: 1.5; }
+.portfolio-metric:first-child .portfolio-metric-value { color: var(--accent-primary); }
+.portfolio-toolstrip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; border-top: 1px solid var(--border-default); background: color-mix(in srgb,var(--surface-app) 50%,var(--surface-card)); }
+.portfolio-empty { position: relative; overflow: hidden; border: 1px dashed color-mix(in srgb,var(--accent-primary) 35%,var(--border-default)); border-radius: 20px; padding: 40px 24px; background: radial-gradient(ellipse at 50% 0,color-mix(in srgb,var(--accent-primary) 6%,transparent),transparent 60%),var(--surface-card); text-align: center; }
+.portfolio-empty-steps { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin: 24px auto 0; color: var(--text-secondary); font-size: 11px; }
+.portfolio-empty-step { display: flex; align-items: center; gap: 8px; padding: 7px 11px; border-radius: 999px; border: 1px solid var(--border-default); background: var(--surface-app); }
+.portfolio-empty-step b { color: var(--accent-primary); font-family: var(--font-mono); }
+.portfolio-table-title { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 22px; border-bottom: 1px solid var(--border-default); }
+.portfolio-table-title h3 { font-size: 13px; font-weight: 600; }
+@media (max-width: 1000px) { .portfolio-metric { padding: 18px; } .portfolio-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); } .portfolio-metric:nth-child(3) { border-left: 0; } .portfolio-metric:nth-child(n+3) { border-top: 1px solid var(--border-default); } }
+@media (max-width: 780px) { .portfolio-hero { align-items: flex-start; flex-direction: column; gap: 12px; } .portfolio-hero-actions { flex-direction: row; align-items: center; flex-wrap: wrap; } .portfolio-provider { padding: 12px; } .portfolio-provider .portfolio-brand-bybit.is-compact { width: 64px; } .portfolio-provider .portfolio-bybit-wordmark { width: 53px; } }
+@media (prefers-reduced-motion: reduce) { .portfolio-provider:hover { transform: none; } }

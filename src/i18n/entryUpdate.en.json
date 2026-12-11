@@ -1,0 +1,24 @@
+{
+  "connections": "Connections · optional",
+  "strategy": "Strategy",
+  "noStrategy": "No strategy",
+  "beforeTrade": "Check before trading",
+  "reminderHint": "Reminders, not detected violations. Counts show previous mistake tags.",
+  "remindersUnavailable": "Your list is unavailable. Standard reminders are shown.",
+  "pips": "pips / points",
+  "warnings": {
+    "NO_STRATEGY": "No strategy selected: define your entry conditions first.",
+    "NO_STOP": "No stop loss: this trade’s risk is undefined.",
+    "WRONG_STOP": "The stop must be below entry for BUY and above entry for SELL.",
+    "RISK_LIMIT": "Estimated risk exceeds your limit. Check position size.",
+    "NO_BALANCE": "Balance is zero or negative: risk percentage is unavailable."
+  },
+  "mistakes": {
+    "moved_sl": "Do not widen your stop",
+    "entered_early": "Wait for confirmation",
+    "revenge_trade": "Do not revenge trade",
+    "ignored_plan": "Follow your plan",
+    "oversized_lot": "Check position size",
+    "fomo": "Do not chase price"
+  }
+}

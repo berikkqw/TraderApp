@@ -1,0 +1,57 @@
+/* Shared glass language, with opaque fallbacks and restrained motion. */
+:root, [data-theme="night"] {
+  --surface-app: #0c1020;
+  --surface-sidebar: #14192c;
+  --surface-card: #191f34;
+  --surface-elevated: #232b44;
+  --accent-primary: #b4a5ff;
+  --positive: #7db9ff;
+  --chart-up: #7db9ff;
+  --border-default: rgba(185,193,235,.16);
+  --card-shadow: inset 0 1px 0 rgba(233,237,255,.07), 0 12px 35px rgba(2,5,18,.16);
+}
+[data-theme="day"] {
+  --surface-app: #edf0f8;
+  --surface-sidebar: #f8f9ff;
+  --surface-card: #ffffff;
+  --surface-elevated: #e9eafa;
+  --accent-primary: #6049c8;
+  --positive: #2465b0;
+  --chart-up: #2465b0;
+  --border-default: rgba(119,126,166,.22);
+  --card-shadow: inset 0 1px 0 #fff, 0 12px 35px rgba(65,57,117,.055);
+}
+.workspace-shell {
+  background: radial-gradient(ellipse at 85% 0%, color-mix(in srgb,var(--accent-primary) 10%,transparent),transparent 52%),
+    radial-gradient(ellipse at 0% 90%,color-mix(in srgb,var(--blue) 6%,transparent),transparent 45%),var(--surface-app);
+}
+.prism-card { border-radius: 24px; background: color-mix(in srgb,var(--surface-card) 90%,transparent); backdrop-filter: blur(18px); box-shadow: var(--card-shadow); }
+.prism-card-hud::before { display: none; }
+.prism-card-header { padding: 20px 22px 0; }
+.prism-button { border-radius: 999px; min-height: 36px; }
+.prism-button-primary { box-shadow: inset 0 1px 0 rgba(255,255,255,.16),0 5px 15px color-mix(in srgb,var(--accent-primary) 15%,transparent); }
+.prism-button:not(:disabled):active { transform: scale(.98); }
+.prism-input { border-radius: 14px; background: color-mix(in srgb,var(--surface-app) 65%,var(--surface-card)); }
+.prism-segmented { border-radius: 20px; padding: 4px; background: color-mix(in srgb,var(--surface-elevated) 65%,transparent); }
+.prism-segment { border-radius: 16px; min-height: 30px; }
+.prism-segment[aria-pressed="true"], .prism-segment[aria-selected="true"] { box-shadow: 0 2px 8px color-mix(in srgb,var(--accent-primary) 12%,transparent); }
+.workspace-sidebar-slot { margin: 8px 0 8px 8px; }
+html.theme-ready aside.workspace-sidebar, aside.workspace-sidebar { border: 1px solid var(--border-default); border-radius: 24px; background: color-mix(in srgb,var(--surface-sidebar) 94%,transparent); backdrop-filter: blur(30px); box-shadow: var(--card-shadow); }
+.workspace-nav-item { border-radius: 15px; }
+.workspace-brand-mark { border-radius: 15px; }
+.workspace-pin { border-radius: 50%; }
+.workspace-topbar { margin: 8px 8px 0; border: 1px solid var(--border-default); border-radius: 22px; background: color-mix(in srgb,var(--surface-card) 80%,transparent); backdrop-filter: blur(24px); }
+.workspace-topbar-account { border-radius: 999px; }
+[role="dialog"].prism-enter { border-radius: 28px; background: var(--surface-card); }
+.compact-info { position: relative; max-width: 680px; color: var(--text-secondary); font-size: 11px; line-height: 1.65; }
+.compact-info > summary { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--border-default); cursor: pointer; list-style: none; background: color-mix(in srgb,var(--surface-elevated) 65%,transparent); user-select: none; }
+.compact-info > summary::-webkit-details-marker { display: none; }
+.compact-info > summary:hover, .compact-info[open] > summary { color: var(--accent-primary); border-color: color-mix(in srgb,var(--accent-primary) 40%,var(--border-default)); }
+.compact-info > summary:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 3px; }
+.compact-info-body { margin-top: 8px; border-left: 2px solid color-mix(in srgb,var(--accent-primary) 45%,transparent); padding: 4px 12px; }
+@media (prefers-reduced-motion: reduce) {
+  html.theme-ready *, .prism-button:not(:disabled):active { transition: none !important; animation: none !important; transform: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .prism-card, .workspace-topbar, html.theme-ready aside.workspace-sidebar, aside.workspace-sidebar { backdrop-filter: none; background: var(--surface-card); }
+}

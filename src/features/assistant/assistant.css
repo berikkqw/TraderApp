@@ -1,0 +1,32 @@
+.lumi-launcher { position: fixed; z-index: 35; width: 80px; height: 86px; touch-action: none; cursor: grab; background: transparent; border: 0; color: var(--color-foreground); user-select: none; border-radius: 28px; }
+.lumi-launcher:active { cursor: grabbing; }
+.lumi-launcher:focus-visible { outline: 2px solid var(--color-foreground); outline-offset: 4px; }
+.lumi-character { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 6px 7px #0002); }
+.lumi-body { animation: lumi-float 5s ease-in-out infinite; transform-origin: center; }
+.lumi-eyes { transform-origin: 48px 52px; animation: lumi-blink 7s infinite; }
+.is-thinking .lumi-body { animation-duration: 1.2s; }
+.lumi-name { position: absolute; left: 50%; bottom: -5px; transform: translateX(-50%); background: var(--color-panel); color: var(--color-foreground); border: 1px solid var(--color-line); font-size: 10px; padding: 2px 10px; border-radius: 20px; }
+.lumi-name { max-width: 96px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.companion-skins { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.companion-skin { border: 1px solid var(--color-line); border-radius: 18px; padding: 8px 4px; font-size: 10px; background: var(--color-canvas); }
+.companion-skin[aria-pressed="true"] { border-color: var(--color-foreground); box-shadow: inset 0 0 0 1px var(--color-foreground); }
+.companion-skin .lumi-body, .companion-skin .lumi-eyes { animation: none; }
+.is-speaking .companion-mouth { animation: companion-talk .35s ease-in-out infinite alternate; transform-origin: 48px 60px; }
+.companion-record-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--color-loss); }
+@keyframes companion-talk { to { transform: scaleY(2.5); } }
+@media (prefers-reduced-motion: reduce) { .is-speaking .companion-mouth { animation: none; } }
+.lumi-grip { position: absolute; bottom: 16px; right: 1px; opacity: 0; }
+.lumi-launcher:hover .lumi-grip { opacity: .6; }
+.lumi-unread { position: absolute; top: 0; right: 0; background: var(--color-foreground); color: var(--color-panel); border: 2px solid var(--color-panel); padding: 5px; border-radius: 50%; }
+.lumi-panel { position: fixed; z-index: 36; display: flex; flex-direction: column; overflow: hidden; border-radius: 28px; box-shadow: 0 24px 90px #0004, inset 0 1px 0 #fff1; outline: none; animation: lumi-enter .18s ease-out; }
+.lumi-monogram { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 13px; background: var(--color-foreground); color: var(--color-panel); font-family: Georgia, serif; font-size: 22px; }
+.lumi-welcome { padding: 10px 8px 24px; text-align: center; }
+.lumi-message { border: 1px solid var(--color-line); border-radius: 18px 18px 18px 4px; padding: 14px; }
+.lumi-message.from-user { margin-left: 28px; background: var(--color-canvas); border-radius: 18px 18px 4px 18px; }
+.lumi-prompt { padding: 6px 9px; border: 1px solid var(--color-line); border-radius: 14px; font-size: 10px; transition: background .15s; }
+.lumi-prompt:hover { background: var(--color-canvas); }
+.lumi-prompt:disabled { opacity: .45; }
+@keyframes lumi-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes lumi-blink { 0%,42%,46%,100% { transform: scaleY(1); } 44% { transform: scaleY(.1); } }
+@keyframes lumi-enter { from { transform: translateY(8px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .lumi-body, .lumi-eyes, .lumi-panel { animation: none !important; } }

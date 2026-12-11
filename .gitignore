@@ -1,0 +1,44 @@
+node_modules/
+learning/.venv/
+learning/data/
+dist/
+dist-electron/
+coverage/
+*.log
+.artifacts/
+__pycache__/
+*.py[cod]
+release/
+license-owner/
+*.traderlicense
+*.dpapi
+*.private.pem
+
+dist-ios/
+*.p12
+*.mobileprovision
+AuthKey_*.p8
+
+dist-native/
+*.keystore
+*.jks
+tools/cloudflared.exe
+
+# Built installers, archives and build outputs (published as GitHub Releases, not source)
+Полный программы/
+dist-mobile/
+android/app/build/
+android/.gradle/
+android/build/
+ios/App/build/
+*.exe
+*.zip
+*.apk
+*.aab
+*.blockmap
+# Personal documents
+*.docx
+Build-*.cmd
+build-*.log
+sites/traderapp-mobile/
+Publish-*.cmd

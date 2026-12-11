@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Placeholder brand icon. Regenerate the matching ICO with npm run icons. -->
+  <rect width="256" height="256" rx="48" fill="#0b1120"/>
+  <path d="M64 66v120M128 40v144M192 70v120" stroke="#5eead4" stroke-width="9"/>
+  <path d="M47 91h34v58H47zm64-26h34v82h-34zm64 36h34v55h-34z" fill="#5eead4"/>
+  <path d="m40 216 62-39 38 16 76-43" fill="none" stroke="#fbbf24" stroke-width="9" stroke-linejoin="round"/>
+</svg>

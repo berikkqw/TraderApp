@@ -1,0 +1,7 @@
+{
+  "appId": "kz.berik.traderapp",
+  "appName": "TraderApp",
+  "webDir": "dist-native",
+  "ios": { "contentInset": "automatic", "backgroundColor": "#101214" }
+}
+

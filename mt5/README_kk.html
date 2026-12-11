@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="kk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TraderApp ICT + SMC — MT5 ботын қосу</title>
+<style>
+body{margin:0;background:#f5f5f3;color:#202124;font:16px/1.65 system-ui,Arial,sans-serif}main{max-width:880px;margin:40px auto;background:white;padding:40px;border-radius:16px}h1{font-size:32px;line-height:1.25;margin-bottom:10px}h2{font-size:22px;margin-top:32px}p,li{max-width:78ch}li{margin:10px 0}.tag{font-size:13px;color:#666}code{background:#f0f1f2;padding:2px 5px;border-radius:4px;font-size:14px;overflow-wrap:anywhere}.flow{padding:18px;background:#edf4f1;border-radius:10px;font-weight:600}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:12px;border-bottom:1px solid #ddd;vertical-align:top}th{background:#f4f4f4}a{color:#176345}.note{padding:16px;background:#f6f3e9;border-radius:10px}footer{color:#666;font-size:13px;margin-top:36px}@media(max-width:600px){main{margin:0;padding:24px;border-radius:0}h1{font-size:26px}table{font-size:12px}td,th{padding:8px}}@media print{body{background:white}main{margin:0;padding:0}h2{break-after:avoid}tr{break-inside:avoid}}
+</style><main>
+<p class="tag">MT5 EXPERT ADVISOR · 1.00 · 25.10.2026</p>
+<h1>TraderApp ICT + SMC ботын қосу</h1>
+<p>Автор: <strong>Қалдарбек Берік Мұратұлы</strong>. Бот M15 аймағын және M1 растауын тексеріп, шарттар орындалғанда мәмілені автоматты ашады. SL және TP брокерге ордермен бірге жіберіледі.</p>
+<div class="flow">M15 бағыт + OB / FVG / IFVG → M1 жанасу → M1 sweep → M1 BOS / CHoCH → 3/3</div>
+<h2>1. Файлды орнату</h2>
+<ol>
+<li>ZIP архивін ашыңыз. <code>TraderApp_ICT_M15_M1.ex5</code> — дайын бот.</li>
+<li>MT5 ішінде <strong>Файл → Открыть каталог данных</strong> басыңыз.</li>
+<li><strong>MQL5 → Experts</strong> ішінде <strong>TraderApp</strong> бумасын жасап, EX5 файлын соған көшіріңіз.</li>
+<li>MT5-ке оралыңыз: <strong>Ctrl+N → Советники → оң жақ батырма → Обновить</strong>. Бот көрінбесе, MT5-ті қайта іске қосыңыз.</li>
+</ol>
+<h2>2. Демо шотта қосу</h2>
+<ol>
+<li>Демо шотқа кіріп, керек жұптың графигін ашыңыз және <strong>M1</strong> таңдаңыз. Бот брокердегі график атауын өзі алады: EURUSD, XAUUSDm және т.б.</li>
+<li>Навигатордағы ботты графикке сүйреп апарыңыз.</li>
+<li><strong>Общие / Common → Allow Algo Trading</strong> белгісін қосыңыз. DLL немесе WebRequest қажет емес.</li>
+<li><strong>Inputs → Load</strong> арқылы <code>Demo.set</code> таңдаңыз. Брокердің ашу + жабу комиссиясын <code>InpCommissionRoundTurnPerLot</code> өрісіне 1 лотқа, шот валютасымен енгізіңіз. 0 болса, комиссия есепке кірмейді.</li>
+<li><strong>OK</strong> басып, жоғарғы <strong>Algo Trading</strong> батырмасын қосыңыз.</li>
+<li>Графиктегі күйді және <strong>Ctrl+T → Experts</strong> журналын бақылаңыз.</li>
+</ol>
+<p class="note">Әдепкіде нақты шотта ордер жіберу өшірулі: <code>InpAllowRealAccount=false</code>. Демо және Strategy Tester нәтижелерін тексергеннен кейін нақты шотта жұмыс істеу үшін бұл мәнді өзіңіз <code>true</code> қоясыз. Боттың нақты нарықтағы табыстылығы бұл жинақта расталған жоқ.</p>
+<h2>3. Негізгі баптаулар</h2>
+<table><thead><tr><th>Параметр</th><th>Әдепкі</th><th>Мағынасы</th></tr></thead><tbody>
+<tr><td><code>InpRiskPercent</code></td><td>0.5</td><td>Бір мәмілеге есептік тәуекел, %</td></tr>
+<tr><td><code>InpRewardRisk</code></td><td>2</td><td>Комиссияға дейінгі TP / SL қатынасы</td></tr>
+<tr><td><code>InpDailyLossPercent</code></td><td>2</td><td>Күндік шығын шегінде жаңа кіруді тоқтату</td></tr>
+<tr><td><code>InpMaxDailyEntries</code></td><td>3</td><td>Боттың бір күндегі ашылу шегі</td></tr>
+<tr><td><code>InpMaxBotPositions</code></td><td>1</td><td>Шоттағы осы боттың барлық жұбына ортақ позиция шегі</td></tr>
+<tr><td><code>InpCooldownMinutes</code></td><td>15</td><td>Сол жұпта ордер әрекеттері арасындағы үзіліс</td></tr>
+<tr><td><code>InpMinNetRR</code></td><td>0</td><td>Қосымша таза R:R сүзгісі өшірулі; қажет болса өзіңіз орнатасыз</td></tr>
+</tbody></table>
+<p>Лот тәуекел мен брокердің контракт сипаттамасына сай төмен қарай дөңгелектенеді. Депозит брокердің ең аз лотына жетпесе, бот мәмілені өткізіп жібереді. Спред, баға ауытқуы, маржа және ашық ордерлер де тексеріледі. Комиссия, swap немесе gap салдарынан нақты нәтиже есептен өзгеше болуы мүмкін.</p>
+<h2>4. Сессия және тарихи тест</h2>
+<p>Үлгі сессиялар UTC+5 бойынша: Азия 05:00–14:00, Лондон 13:00–22:00, Нью-Йорк 18:00–03:00. Өз TraderApp баптауларыңыз басқа болса, Inputs ішіндегі уақыттарды сәйкестендіріңіз.</p>
+<p><strong>Ctrl+R</strong> арқылы Strategy Tester ашыңыз. Ботты, M1 және <strong>Every tick based on real ticks</strong> таңдаңыз. Тестте <code>InpBrokerUtcOffsetMinutes</code> мәніне брокердің сол кезеңдегі UTC айырмасын енгізу міндетті: UTC+2 = 120, UTC+3 = 180. Live/demo режимінде 9999 автоматты анықтауды қосады. DST ауысатын кезеңдерді бөлек тексеріңіз.</p>
+<h2>5. Қалыпты жұмыс тәртібі</h2>
+<ul>
+<li>Бот тек жаңа жабылған шамдарды пайдаланады. Жаңадан қосылғанда өткен сигналдарға кірмейді.</li>
+<li>Бір жұпқа бір бот және бір шотқа бір терминал қолданыңыз. Бірнеше жұпты бөлек графиктерге тіркеуге болады.</li>
+<li>1/3 немесе 2/3 болса, мәміле ашылмайды. 3/3 кезінде де тәуекел не брокер сүзгісі өтпесе ордер жіберілмейді; себебі Experts журналында жазылады.</li>
+<li>MT5 немесе VPS қосылып тұруы қажет. TraderApp-ты қатар ашудың қажеті жоқ. Бот бағаны MT5 брокерінен алады.</li>
+<li>Тоқтату: Algo Trading-ті өшіріңіз немесе ботты графиктен алып тастаңыз. Бұл бұрынғы ашық мәмілені жаппайды.</li>
+</ul>
+<p><a href="README_kk.txt">Толық параметрлер, қателер және жұмыс ережелері</a></p>
+<footer>MetaEditor: 0 errors, 0 warnings. Сауда жасамайтын оқшауланған MT5 тестінде 24 M15 сценарийінің TraderApp алгоритмімен сәйкестігі, BUY/SELL растаулары және лот шектері тексерілді. Бұл нарықтағы табыстылық backtest есебі емес.<br>Бөлек MT5 боты: TraderApp desktop лицензиясын тексеру оған қосылмаған.<br><a href="https://www.metatrader5.com/en/terminal/help/algotrading/trade_robots_indicators">MT5 ресми нұсқаулығы</a></footer>
+</main></html>

@@ -1,0 +1,93 @@
+/* Compact shared controls. Native select semantics keep keyboard, type-ahead,
+   form validation and screen-reader support, including inside modal dialogs. */
+.prism-button { border-radius: 13px; }
+.workspace-topbar-account { border-radius: 15px; padding: 5px 10px; max-width: 100%; }
+.workspace-topbar-account .prism-select { width: 190px; max-width: 190px; min-height: 36px; border: 0; background: transparent; padding: 7px 9px; }
+.workspace-topbar-account .prism-select:hover { background: var(--surface-elevated); }
+.workspace-topbar .topbar-language { width: 116px; min-height: 40px; font-family: var(--font-sans); }
+.workspace-topbar .theme-select { width: 132px; min-height: 40px; }
+.workspace-topbar .theme-select-wrap { flex-shrink: 0; }
+.workspace-topbar .theme-select-wrap > svg { left: 12px; }
+.workspace-topbar .theme-select { padding-left: 36px; }
+.workspace-topbar .topbar-settings { width: 40px; height: 40px; border-radius: 13px; }
+select { color-scheme: inherit; }
+select option { background: var(--surface-card); color: var(--text-primary); }
+
+@supports (appearance: base-select) {
+  select:not([multiple]), select:not([multiple])::picker(select) { appearance: base-select; }
+  select:not([multiple]) { align-items: center; gap: 10px; cursor: pointer; text-overflow: ellipsis; }
+  select:not([multiple]):disabled { cursor: not-allowed; }
+  select:not([multiple])::picker-icon { color: var(--text-secondary); margin-inline-start: auto; transition: rotate 150ms ease; }
+  select:not([multiple]):open::picker-icon { rotate: 180deg; }
+  select:not([multiple]):open { border-color: var(--text-secondary); }
+  select:not([multiple])::picker(select) {
+    margin-block: 6px;
+    padding: 6px;
+    border: 1px solid var(--border-default);
+    border-radius: 16px;
+    background: var(--surface-card);
+    color: var(--text-primary);
+    box-shadow: 0 12px 38px #0003, 0 2px 6px #0001;
+    max-block-size: min(360px, 60dvh);
+    max-inline-size: min(560px, calc(100vw - 24px));
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--text-muted) transparent;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  select:not([multiple]) option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-block-size: 38px;
+    padding: 9px 12px;
+    border: 0;
+    border-radius: 10px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+  }
+  select:not([multiple]) option + option { margin-block-start: 2px; }
+  select:not([multiple]) option:checked { background: var(--surface-elevated); color: var(--text-primary); font-weight: 600; }
+  select:not([multiple]) option:hover, select:not([multiple]) option:focus-visible { background: var(--accent-primary); color: var(--accent-ink); outline: none; }
+  select:not([multiple]) option::checkmark { order: 2; margin-inline-start: auto; font-size: 12px; }
+  select:not([multiple]) option:disabled { opacity: .45; cursor: not-allowed; }
+  select:not([multiple]) optgroup { font-size: 12px; color: var(--text-secondary); }
+}
+
+.account-picker { display: grid; gap: 10px; align-content: start; }
+.account-choice {
+  display: flex; flex-direction: column; align-items: stretch; gap: 16px;
+  width: 100%; min-width: 0; padding: 16px; border: 1px solid var(--border-default);
+  border-radius: 20px; background: var(--surface-card); color: var(--text-primary);
+  text-align: left; cursor: pointer; box-shadow: 0 2px 8px #00000008;
+}
+.account-choice:hover { border-color: var(--text-muted); background: color-mix(in srgb,var(--surface-elevated) 40%,var(--surface-card)); }
+.account-choice[aria-pressed="true"] { border-color: var(--text-secondary); box-shadow: inset 0 0 0 1px color-mix(in srgb,var(--text-primary) 12%,transparent); }
+.account-choice:disabled { opacity: .5; cursor: not-allowed; }
+.account-choice-header { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.account-choice-identity { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 3px; }
+.account-choice-name { font-size: 13px; font-weight: 600; overflow-wrap: anywhere; line-height: 1.4; }
+.account-choice-broker { font-size: 11px; color: var(--text-secondary); overflow-wrap: anywhere; }
+.account-choice-check { flex-shrink: 0; width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--border-default); display: grid; place-items: center; }
+.account-choice[aria-pressed="true"] .account-choice-check { background: var(--accent-primary); color: var(--accent-ink); border-color: var(--accent-primary); }
+.account-choice-value { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; font-variant-numeric: tabular-nums; }
+.account-choice-value strong { font-size: 22px; font-weight: 600; letter-spacing: -.03em; overflow-wrap: anywhere; }
+.account-choice-value small { font-size: 11px; color: var(--text-secondary); }
+.account-choice-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-top: 12px; border-top: 1px solid var(--border-default); }
+.account-choice .portfolio-brand.is-compact { width: 36px; height: 36px; border-radius: 11px; }
+.account-choice .portfolio-brand.is-compact svg { width: 24px; height: 24px; }
+.account-choice .portfolio-brand-bybit.is-compact { width: 54px; }
+.account-choice .portfolio-bybit-wordmark { width: 45px; }
+.accounts-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.accounts-toolbar-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (min-width: 640px) and (max-width: 1279px) { .account-picker { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 680px) {
+  .workspace-topbar-account { flex-wrap: wrap; }
+  .workspace-topbar-account .prism-select { width: 160px; max-width: 160px; }
+  .workspace-topbar { padding: 12px; gap: 12px; }
+  .workspace-topbar-controls { gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { select::picker-icon { transition: none; } }

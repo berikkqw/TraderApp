@@ -1,0 +1,42 @@
+import { updatesEn, updatesRu, updatesKk } from './updates';
+import { quickEn, quickKk, quickRu } from './quickTrade';
+import { overviewEn, overviewRu, overviewKk } from './overview';
+import { propEn, propRu, propKk } from './propAccounts';
+import { localEn, localRu, localKk, localErrorsEn, localErrorsRu, localErrorsKk } from './localAI';
+import { automationEn, automationRu, automationKk } from './assistantAutomation';
+import enBase from './en.json';
+import { companionEn, companionRu, companionKk } from './assistantPersonalization';
+import { assistantEn, assistantRu, assistantKk } from './assistant';
+import { sequenceEn, sequenceKk, sequenceRu } from './sequence';
+import ruEntryUpdate from './entryUpdate.ru.json';
+import kkEntryUpdate from './entryUpdate.kk.json';
+import ruMarkets from './markets.ru.json';
+import kkMarkets from './markets.kk.json';
+import ruBrokerLogin from './brokerLogin.ru.json';
+import ruManualLedger from './manualLedger.ru.json';
+import kkManualLedger from './manualLedger.kk.json';
+import kkBrokerLogin from './brokerLogin.kk.json';
+import ruAccountHub from './accountHub.ru.json';
+import kkAccountHub from './accountHub.kk.json';
+import ruBase from './ru.json';
+import kkBase from './kk.json';
+import ruShell from './designShell.ru.json';
+import kkShell from './designShell.kk.json';
+import ruDashboard from './dashboard.ru.json';
+import kkDashboard from './dashboard.kk.json';
+import ruUi from './ui.ru.json';
+import kkUi from './ui.kk.json';
+import ruAnalysisDesk from './analysisDesk.ru.json';
+import kkAnalysisDesk from './analysisDesk.kk.json';
+import ruShellRefresh from './shellRefresh.ru.json';
+import kkShellRefresh from './shellRefresh.kk.json';
+import ruPortfolio from './portfolio.ru.json';
+import kkPortfolio from './portfolio.kk.json';
+import { timeMachineRu, timeMachineKk, timeMachineEn } from './timeMachine';
+
+export const ru = { timeMachine:timeMachineRu, updates:updatesRu, overview:overviewRu, prop:propRu, ...ruBase, quickTrade:quickRu, tradeEntry:{subtitle:quickRu.subtitle}, navigation:{...ruBase.navigation,tradeEntry:quickRu.title}, localAI:localRu, automation:{...automationRu,setup:localRu.setup}, companion:{...companionRu,voiceSetup:localRu.setup}, assistant:{...assistantRu,errors:{...assistantRu.errors,...localErrorsRu}}, sequence: sequenceRu, entryUpdate: ruEntryUpdate, markets: ruMarkets, manualLedger: ruManualLedger, brokerLogin: ruBrokerLogin, portfolio: ruPortfolio, accountHub: ruAccountHub, dashboard: ruDashboard, ui: ruUi, designShell: ruShell, analysisDesk: ruAnalysisDesk, shellRefresh: ruShellRefresh };
+export const kk = { timeMachine:timeMachineKk, updates:updatesKk, overview:overviewKk, prop:propKk, ...kkBase, quickTrade:quickKk, tradeEntry:{subtitle:quickKk.subtitle}, navigation:{...kkBase.navigation,tradeEntry:quickKk.title}, localAI:localKk, automation:{...automationKk,setup:localKk.setup}, companion:{...companionKk,voiceSetup:localKk.setup}, assistant:{...assistantKk,errors:{...assistantKk.errors,...localErrorsKk}}, sequence: sequenceKk, entryUpdate: kkEntryUpdate, markets: kkMarkets, manualLedger: kkManualLedger, brokerLogin: kkBrokerLogin, portfolio: kkPortfolio, accountHub: kkAccountHub, dashboard: kkDashboard, ui: kkUi, designShell: kkShell, analysisDesk: kkAnalysisDesk, shellRefresh: kkShellRefresh };
+
+
+export const en = { timeMachine:timeMachineEn, updates:updatesEn, overview:overviewEn, prop:propEn, ...enBase, quickTrade:quickEn, tradeEntry:{subtitle:quickEn.subtitle}, navigation:{...enBase.navigation,tradeEntry:quickEn.title}, localAI:localEn, automation:{...automationEn,setup:localEn.setup}, companion:{...companionEn,voiceSetup:localEn.setup}, sequence:sequenceEn, assistant:{...assistantEn,errors:{...assistantEn.errors,...localErrorsEn}} };
+export const resources = { en: { translation: en, designShell: en.designShell, shellRefresh: en.shellRefresh }, ru: { translation: ru, designShell: ruShell, shellRefresh: ruShellRefresh }, kk: { translation: kk, designShell: kkShell, shellRefresh: kkShellRefresh } };
