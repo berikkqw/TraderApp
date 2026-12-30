@@ -1,4 +1,6 @@
 import { migration as trendPullback } from './026_trend_pullback.js';
+import { migration as workspaceV2 } from './027_workspace_v2.js';
+import { migration as mistakeNotes } from './028_mistake_notes.js';
 import { migration as ictSmcH1 } from './025_ict_smc_h1.js';
 import { migration as riskDesk } from './024_risk_desk.js';
 import { migration as telegram } from './023_telegram.js';
@@ -35,4 +37,4 @@ export interface Migration {
 
 // Add each numbered migration file here in ascending order. Never edit an
 // already shipped migration; append another file to evolve existing databases.
-export const migrations: readonly Migration[] = [settings, schema, referenceData, brokerConnection, strategies, tradePlans, archive, journalCalendar, charts, analysis, exchanges, cloudGateway, manualLedger, markets, cryptoPlaybooks, astanaSessions, assistant, assistantPersonalization, assistantActionsSignals, propAccounts, ict2, exchangeIncome, telegram, riskDesk, ictSmcH1, trendPullback];
+export const migrations: readonly Migration[] = [settings, schema, referenceData, brokerConnection, strategies, tradePlans, archive, journalCalendar, charts, analysis, exchanges, cloudGateway, manualLedger, markets, cryptoPlaybooks, astanaSessions, assistant, assistantPersonalization, assistantActionsSignals, propAccounts, ict2, exchangeIncome, telegram, riskDesk, ictSmcH1, trendPullback, workspaceV2, mistakeNotes];

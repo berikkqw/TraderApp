@@ -82,12 +82,12 @@ export class LocalAI {
     }
     return this.status();
   }
-  private async run(executable:string,args:string[],signal:AbortSignal): Promise<void> {
+  private async run(executable:string,args:string[],signal:AbortSignal,minutes=15): Promise<void> {
     if (signal.aborted) throw new Error('CANCELLED');
     await new Promise<void>((resolve,reject)=>{
       const child = spawn(executable,args,{windowsHide:true,shell:false,stdio:'ignore',env:{...process.env,PYTHONUTF8:'1'}});
       const abort=()=>stopLocalProcess(child); signal.addEventListener('abort',abort,{once:true});
-      const timer=setTimeout(()=>{stopLocalProcess(child);reject(new Error('TIMEOUT'));},15*60*1000);
+      const timer=setTimeout(()=>{stopLocalProcess(child);reject(new Error('TIMEOUT'));},minutes*60*1000);
       const clean=()=>{clearTimeout(timer);signal.removeEventListener('abort',abort);};
       child.once('error',()=>{clean();reject(new Error('LOCAL_PYTHON_MISSING'));});
       child.once('exit',code=>{clean();if(signal.aborted)reject(new Error('CANCELLED'));else if(code===0)resolve();else reject(new Error('LOCAL_DOWNLOAD_FAILED'));});
@@ -109,19 +109,33 @@ export class LocalAI {
       await rm(path.join(this.root,'installed.ready'),{force:true});
       if(!existsSync(this.python)) {
         // The official Python launcher selects a real runtime, avoiding Windows Store aliases.
-        await this.run(process.platform==='win32'?'py':'python3',process.platform==='win32'?['-3.13','-m','venv',path.join(this.root,'venv')]:['-m','venv',path.join(this.root,'venv')],signal);
+        const venv=path.join(this.root,'venv');
+        try { await this.run(process.platform==='win32'?'py':'python3',process.platform==='win32'?['-3','-m','venv',venv]:['-m','venv',venv],signal); }
+        catch(error) { if(signal.aborted||process.platform!=='win32')throw error; await this.run('python',['-m','venv',venv],signal); }
       }
       await this.run(this.python,['-m','pip','install','--disable-pip-version-check','-r',path.join(path.dirname(this.script),'requirements.txt')],signal);
       await writeFile(path.join(this.root,'installed.ready'),'1');
     } else {
       if(!existsSync(this.python)) throw new Error('LOCAL_VOICE_MISSING');
       await rm(path.join(this.root,request.model+'.ready'),{force:true});
-      await this.run(this.python,['-u',this.script,this.root,request.model,'--download'],signal);
+      await this.run(this.python,['-u',this.script,this.root,request.model,'--download'],signal,request.model==='large-v3-turbo'?120:15);
       if(!existsSync(path.join(this.root,request.model+'.ready')))throw new Error('LOCAL_DOWNLOAD_FAILED');
     }
   }
+  /** Installs the isolated voice environment (if needed) and downloads one Whisper model, in the background. */
+  prepare(model:WhisperModel): void {
+    if (this.disposed) throw new Error('CANCELLED');
+    if (this.job || this.active) throw new Error('BUSY');
+    this.stopWorker(); this.error=null; this.progressPercent=null;
+    const controller=new AbortController(); this.job=controller;
+    void (async()=>{
+      this.phase='installing'; await this.setup({action:'install',model},controller.signal); // pip is quick when everything is already installed
+      if(!existsSync(path.join(this.root,model+'.ready'))){ this.phase='downloading'; await this.setup({action:'download',model},controller.signal); }
+    })().catch(e=>{this.error=controller.signal.aborted?'CANCELLED':e instanceof Error?e.message:'LOCAL_DOWNLOAD_FAILED';})
+      .finally(()=>{this.job=null;this.phase='idle';});
+  }
   private stopWorker() { clearTimeout(this.idleTimer); if(this.worker)stopLocalProcess(this.worker); this.worker=null;this.workerModel=''; }
-  async transcribe(audio:Uint8Array,language:string,model:WhisperModel,signal:AbortSignal,name=''):Promise<{text:string}> {
+  async transcribe(audio:Uint8Array,language:string,model:WhisperModel,signal:AbortSignal,name=''):Promise<{text:string;language?:string}> {
     if(this.disposed||signal.aborted)throw new Error('CANCELLED');
     if(this.job||this.active)throw new Error('BUSY');
     if(!existsSync(this.python))throw new Error('LOCAL_VOICE_MISSING');
@@ -138,9 +152,9 @@ export class LocalAI {
         worker.on('exit',()=>{if(this.worker===worker)this.worker=null;});
       }
       const worker=this.worker!;
-      return await new Promise<{text:string}>((resolve,reject)=>{
+      return await new Promise<{text:string;language?:string}>((resolve,reject)=>{
         let output='';
-        const finish=(error?:string,text='')=>{cleanup();if(error){this.stopWorker();reject(new Error(error));}else resolve({text});};
+        const finish=(error?:string,text='',lang='')=>{cleanup();if(error){this.stopWorker();reject(new Error(error));}else resolve(lang?{text,language:lang}:{text});};
         const abort=()=>finish('CANCELLED');
         const timer=setTimeout(()=>finish('TIMEOUT'),180000);
         const data=(chunk:Buffer)=>{
@@ -148,7 +162,7 @@ export class LocalAI {
           if(!output.includes('\n'))return;
           try { const result=JSON.parse(output.split('\n')[0]);
             if(['LOCAL_VOICE_MISSING','LOCAL_MODEL_MISSING','INVALID_RESPONSE'].includes(result.error))finish(result.error);
-            else if(typeof result.text==='string'&&result.text.length<=4000)finish(undefined,result.text.trim());
+            else if(typeof result.text==='string'&&result.text.length<=4000)finish(undefined,result.text.trim(),typeof result.language==='string'&&/^[a-z]{2,3}$/.test(result.language)?result.language:'');
             else finish('INVALID_RESPONSE');
           }catch{finish('INVALID_RESPONSE');}
         };

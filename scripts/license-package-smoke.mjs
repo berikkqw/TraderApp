@@ -73,15 +73,19 @@ try {
   assert.equal(await page.evaluate(() => typeof window.require), 'undefined');
   const accounts = await page.evaluate(() => window.desktop.invoke('accounts:list', undefined));
   assert.ok(accounts);
-  await page.getByTestId('workspace-section-tabs').getByRole('button', { name: 'Открыть сделку', exact: true }).click();
-  await page.getByTestId('trade-entry-page').waitFor();
-  assert.equal(await page.locator('a[href="https://claude.ai/"]').count(), 1);
+  // 2.0: the overview group holds the MT5 overview and the MT5 accounts page.
+  await page.locator('[data-destination="dashboard"]').click();
+  await page.getByTestId('workspace-section-tabs').locator('button').nth(1).click();
+  await page.getByTestId('v2-accounts').waitFor();
+  await page.locator('[data-destination="dailyPlan"]').click();
+  await page.getByTestId('v2-plan').waitFor();
   await page.locator('[data-destination="settings"]').click();
   await page.getByTestId('update-settings').waitFor();
   const updateState = await page.evaluate(() => window.desktop.invoke('update:status', undefined));
   assert.equal(updateState.current, JSON.parse(await readFile(path.join(root,'package.json'),'utf8')).version);
   assert.equal(updateState.packaged, true);
-  await page.getByRole('heading', { name: 'Лицензия', exact: true }).waitFor();
+  await page.getByTestId('developer-card').waitFor();
+  assert.equal(await page.getByRole('heading', { name: 'Лицензия', exact: true }).count(), 0, 'Settings must not show the licence');
   await page.screenshot({ path: path.join(artifacts, 'licensed-settings.png'), fullPage: true });
   await browser.close(); browser = null; await stop(running.child);
 

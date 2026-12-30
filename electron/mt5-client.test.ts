@@ -1,3 +1,4 @@
+import { tmpdir } from 'node:os';
 import { EventEmitter } from 'node:events';
 import { PassThrough, Writable } from 'node:stream';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -58,7 +59,7 @@ describe('MT5 child client', () => {
     const [executable, args, options] = mocks.spawn.mock.calls[0];
     expect(executable).toBe('py');
     expect(args.slice(0, 2)).toEqual(['-3', '-u']);
-    expect(options).toEqual({ shell: false, windowsHide: true, stdio: ['pipe', 'pipe', 'ignore'] });
+    expect(options).toEqual({ shell: false, windowsHide: true, stdio: ['pipe', 'pipe', 'ignore'], cwd: tmpdir() });
     expect(JSON.stringify(mocks.spawn.mock.calls)).not.toContain(credentials.password);
     expect(child.requests[0]).toMatchObject({ command: 'connect', params: credentials });
   });

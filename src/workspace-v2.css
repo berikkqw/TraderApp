@@ -1,0 +1,61 @@
+/* TraderApp 2.0 pages: calendar, cards, flip screenshots. Uses theme tokens only. */
+.v2-brand { display: flex; align-items: center; gap: .6rem; font-weight: 600; font-size: 1.05rem; letter-spacing: -.01em; color: var(--color-foreground); }
+.v2-brand b { color: var(--color-accent); font-weight: 700; }
+
+.v2-card { border: 1px solid var(--color-line); background: var(--color-panel); border-radius: 18px; padding: 1.1rem 1.2rem; }
+.v2-card-button { transition: transform .15s ease, border-color .15s ease; cursor: pointer; }
+.v2-card-button:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--color-accent) 55%, var(--color-line)); }
+.v2-clamp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-wrap; }
+.v2-badge { display: inline-flex; align-items: center; gap: .3rem; font-size: 11px; padding: .15rem .55rem; border-radius: 999px; color: var(--color-accent); background: color-mix(in srgb, var(--color-accent) 12%, transparent); }
+.v2-empty { display: flex; flex-direction: column; align-items: center; gap: .9rem; padding: 3rem 1rem; text-align: center; border: 1px dashed var(--color-line); border-radius: 18px; color: var(--color-muted); }
+.v2-stat { display: flex; flex-direction: column; gap: .25rem; padding: 1.1rem 1.2rem; border-radius: 18px; border: 1px solid var(--color-line); background: var(--color-panel); }
+.v2-stat > span { font-size: 12px; color: var(--color-muted); }
+.v2-stat > strong { font-size: 1.6rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.v2-stat > small { font-size: 12px; font-variant-numeric: tabular-nums; }
+.v2-dot { width: .6rem; height: .6rem; border-radius: 999px; background: var(--color-muted); flex-shrink: 0; margin-top: .35rem; }
+.v2-dot[data-state="synced"] { background: var(--color-profit); }
+.v2-dot[data-state="syncing"] { background: var(--color-accent); }
+.v2-dot[data-state="error"] { background: var(--color-loss); }
+
+.v2-calendar { border: 1px solid var(--color-line); background: var(--color-panel); border-radius: 20px; padding: 1rem; }
+.v2-calendar-head { display: flex; align-items: center; gap: .5rem; margin-bottom: .8rem; }
+.v2-calendar-head h2 { flex: 1; text-align: center; font-weight: 600; font-size: 1.05rem; }
+.v2-calendar-head button { display: grid; place-items: center; min-width: 2.1rem; height: 2.1rem; border-radius: 10px; color: var(--color-muted); }
+.v2-calendar-head button:hover { background: color-mix(in srgb, var(--color-foreground) 7%, transparent); color: var(--color-foreground); }
+.v2-calendar-head .v2-today { order: 9; padding: 0 .8rem; font-size: 12px; border: 1px solid var(--color-line); }
+.v2-calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .35rem; }
+.v2-weekday { text-align: center; font-size: 11px; color: var(--color-muted); padding-bottom: .25rem; text-transform: uppercase; letter-spacing: .04em; }
+.v2-day { position: relative; aspect-ratio: 1; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .15rem; font-size: 13px; transition: background .12s ease; }
+.v2-day:not(.v2-day-empty):hover { background: color-mix(in srgb, var(--color-foreground) 6%, transparent); }
+.v2-day[data-today] .v2-day-number { color: var(--color-accent); font-weight: 700; }
+.v2-day[data-selected] { background: color-mix(in srgb, var(--color-accent) 16%, transparent); outline: 1px solid color-mix(in srgb, var(--color-accent) 60%, transparent); }
+.v2-day-count { min-width: 1.1rem; padding: 0 .3rem; border-radius: 999px; font-size: 10px; line-height: 1.1rem; background: var(--color-accent); color: var(--color-accent-contrast); }
+
+.v2-calendar[data-big] { padding: 1.25rem; }
+.v2-calendar[data-big] .v2-day { aspect-ratio: auto; min-height: 108px; align-items: stretch; justify-content: flex-start; padding: .55rem .6rem; text-align: left; border: 1px solid color-mix(in srgb, var(--color-line) 70%, transparent); }
+.v2-calendar[data-big] .v2-day-empty { border-color: transparent; }
+.v2-calendar[data-big] .v2-day-number { font-size: 13px; color: var(--color-muted); }
+.v2-day-note { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; font-size: 11.5px; line-height: 1.35; color: var(--color-foreground); white-space: pre-wrap; padding-left: .45rem; border-left: 2px solid var(--color-accent); }
+
+.v2-lot-result { display: flex; flex-direction: column; justify-content: center; gap: .4rem; text-align: center; }
+.v2-lot-result > span { font-size: 12px; color: var(--color-muted); }
+.v2-lot-result > strong { font-size: 3.2rem; line-height: 1; font-weight: 700; color: var(--color-accent); font-variant-numeric: tabular-nums; }
+.v2-lot-result dl { display: grid; grid-template-columns: auto auto; gap: .3rem 1rem; justify-content: center; margin-top: .8rem; font-size: 12px; }
+.v2-lot-result dt { color: var(--color-muted); text-align: right; }
+.v2-lot-result dd { text-align: left; font-variant-numeric: tabular-nums; }
+
+.v2-shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: .9rem; }
+.v2-flip { perspective: 900px; height: 200px; }
+.v2-flip-inner { position: relative; width: 100%; height: 100%; transition: transform .5s cubic-bezier(.2, .7, .2, 1); transform-style: preserve-3d; }
+.v2-flip[data-flipped] .v2-flip-inner { transform: rotateY(180deg); }
+.v2-flip-face { position: absolute; inset: 0; border-radius: 16px; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; border: 1px solid var(--color-line); background: var(--color-panel); }
+.v2-flip-front { display: grid; place-items: center; cursor: pointer; }
+.v2-flip-front img { width: 100%; height: 100%; object-fit: cover; }
+.v2-shot-tag { position: absolute; left: .5rem; bottom: .5rem; font-size: 11px; font-weight: 600; padding: .15rem .5rem; border-radius: 999px; background: rgb(0 0 0 / .6); color: #fff; }
+.v2-flip-back { transform: rotateY(180deg); display: flex; flex-direction: column; gap: .5rem; padding: .75rem .85rem; font-size: 12px; }
+.v2-shot-prices { display: grid; grid-template-columns: auto 1fr; gap: .15rem .7rem; font-variant-numeric: tabular-nums; }
+.v2-shot-prices dt { color: var(--color-muted); }
+.v2-shot-reason { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; color: var(--color-muted); white-space: pre-wrap; }
+.v2-icon { display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 8px; color: var(--color-muted); }
+.v2-icon:hover { color: var(--color-foreground); background: color-mix(in srgb, var(--color-foreground) 8%, transparent); }
+@media (prefers-reduced-motion: reduce) { .v2-flip-inner, .v2-card-button { transition: none; } }

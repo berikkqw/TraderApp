@@ -4,7 +4,7 @@
   "sidebarAutoHide": "Автоскрытие",
   "sidebarPinned": "Меню закреплено",
   "navigationHint": "Ваше рабочее пространство",
-  "groups": {
+  "groups": { "chart": "График", "news": "Новости",
     "overview": "Обзор",
     "planning": "Подготовка",
     "market": "Рынок",

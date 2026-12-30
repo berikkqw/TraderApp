@@ -17,6 +17,41 @@ import type { Candle, ChartContext, ChartDrawing, ChartDrawingInput, ChartDrawin
 export type { Language, SettingKey, Settings, SettingUpdate } from './settings.js';
 
 export interface IpcContract {
+  'workspace:notes': { request: { month: string }; response: import('./workspace.js').WorkspaceResult<import('./workspace.js').DayNote[]> };
+  'workspace:note-save': { request: { date: string; text: string }; response: import('./workspace.js').WorkspaceResult<import('./workspace.js').DayNote | null> };
+  'workspace:cards': { request: undefined; response: import('./workspace.js').WorkspaceResult<import('./workspace.js').StrategyCard[]> };
+  'workspace:card-save': { request: import('./workspace.js').StrategyCardInput; response: import('./workspace.js').WorkspaceResult<import('./workspace.js').StrategyCard> };
+  'workspace:card-delete': { request: { id: string }; response: import('./workspace.js').WorkspaceResult<{ id: string }> };
+  'workspace:pick-video': { request: undefined; response: import('./workspace.js').WorkspaceResult<string | null> };
+  'workspace:shots': { request: { month: string }; response: import('./workspace.js').WorkspaceResult<import('./workspace.js').JournalShot[]> };
+  'workspace:shot-save': { request: import('./workspace.js').JournalShotInput; response: import('./workspace.js').WorkspaceResult<import('./workspace.js').JournalShot> };
+  'workspace:shot-delete': { request: { id: string }; response: import('./workspace.js').WorkspaceResult<{ id: string }> };
+  'ai:status': { request: undefined; response: import('./aiAgent.js').AiResult<import('./aiAgent.js').AiStatus> };
+  'ai:ask': { request: import('./aiAgent.js').AiAsk; response: import('./aiAgent.js').AiResult<import('./aiAgent.js').AiReply> };
+  'voice:status': { request: undefined; response: import('./voice.js').VoiceResult<import('./voice.js').VoiceStatus> };
+  'voice:setup': { request: { precise: boolean } | undefined; response: import('./voice.js').VoiceResult<import('./voice.js').VoiceStatus> };
+  'voice:hear': { request: import('./voice.js').HearRequest; response: import('./voice.js').VoiceResult<{ text: string; language?: string }> };
+  'voice:microphone': { request: undefined; response: boolean };
+  'mt5:candles': { request: { symbol: string; timeframe: 'M1' | 'M5' | 'M15' | 'H1' | 'H4' | 'D1'; bars?: number; before?: number }; response: { ok: true; value: { symbol: string; candles: import('./charts.js').Candle[] } } | { ok: false; error: string } };
+  'mt5:drawings-load': { request: { symbol: string }; response: { ok: true; value: import('./mt5Drawings.js').SavedDrawing[] | null } | { ok: false } };
+  'mt5:drawings-save': { request: { symbol: string; drawings: import('./mt5Drawings.js').SavedDrawing[] }; response: { ok: boolean } };
+  'skills:draft-save': { request: { title: string; markdown: string }; response: import('./skills.js').SkillResult<import('./skills.js').StrategySkill> };
+  'skills:draft-discard': { request: undefined; response: import('./skills.js').SkillResult<boolean> };
+  'skills:create': { request: { title: string; body: string }; response: import('./skills.js').SkillResult<import('./skills.js').StrategySkill> };
+  'voice:cloud-status': { request: undefined; response: import('./voice.js').VoiceResult<{ configured: boolean }> };
+  'market-news:list': { request: { topic: import('./marketNews.js').NewsTopic; language: 'kk' | 'ru' | 'en'; fresh?: boolean }; response: import('./marketNews.js').NewsResult };
+  'voice:cloud-key': { request: { key: string }; response: import('./voice.js').VoiceResult<{ configured: boolean }> };
+  'skills:list': { request: undefined; response: import('./skills.js').SkillResult<import('./skills.js').StrategySkill[]> };
+  'skills:get': { request: { id: string }; response: import('./skills.js').SkillResult<import('./skills.js').StrategySkillFull> };
+  'skills:status': { request: undefined; response: import('./skills.js').SkillResult<import('./skills.js').LearnStatus> };
+  'skills:cancel': { request: undefined; response: import('./skills.js').SkillResult<boolean> };
+  'skills:toggle': { request: { id: string; enabled: boolean }; response: import('./skills.js').SkillResult<import('./skills.js').StrategySkill> };
+  'skills:delete': { request: { id: string }; response: import('./skills.js').SkillResult<boolean> };
+  'skills:learn': { request: import('./skills.js').LearnRequest; response: import('./skills.js').SkillResult<import('./skills.js').LearnStatus> };
+  'skills:export': { request: { id: string }; response: import('./skills.js').SkillResult<string | null> };
+  'workspace:mistakes': { request: undefined; response: import('./workspace.js').WorkspaceResult<import('./workspace.js').MistakeNote[]> };
+  'workspace:mistake-save': { request: { id?: string; text: string }; response: import('./workspace.js').WorkspaceResult<import('./workspace.js').MistakeNote> };
+  'workspace:mistake-delete': { request: { id: string }; response: import('./workspace.js').WorkspaceResult<{ id: string }> };
   'mobile:status': {request:undefined;response:import('./mobileBridge.js').MobileBridgeStatus};
   'mobile:start': {request:undefined;response:import('./mobileBridge.js').MobileBridgeStatus};
   'mobile:stop': {request:undefined;response:import('./mobileBridge.js').MobileBridgeStatus};
@@ -167,6 +202,7 @@ export interface IpcContract {
 export type IpcChannel = keyof IpcContract;
 export type DesktopApi = {
   onDesktopEvent(callback: (event: import('./desktopBackground.js').DesktopEvent) => void): () => void;
+  onVoiceHotkey?(callback: () => void): () => void;
   invoke<C extends IpcChannel>(channel: C, request: IpcContract[C]['request']): Promise<IpcContract[C]['response']>;
   /** Only chart market-data events, with Electron's event object removed. */
   onChartEvent(callback: (event: ChartStreamEvent) => void): () => void;

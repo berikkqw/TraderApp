@@ -1,4 +1,3 @@
-import { ProtectionMonitor } from './features/riskDesk/ProtectionMonitor';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Sidebar } from './components/Sidebar';
@@ -7,21 +6,17 @@ import { Button, Skeleton } from './components/ui';
 import { WorkspaceHeading } from './components/WorkspaceHeading';
 import { SettingsPage } from './features/SettingsPage';
 import { useAppStore } from './store/app';
-import { AssistantCompanion } from './features/assistant/AssistantCompanion';
+import { AiPanel } from './features/v2/AiPanel';
 
-const TradeEntryPage = lazy(() => import('./features/accounts/TradeEntryPage').then(m => ({ default: m.TradeEntryPage })));
-const RiskDeskPage=lazy(()=>import('./features/riskDesk/RiskDeskPage').then(m=>({default:m.RiskDeskPage})));
-const MarketsPage = lazy(() => import('./features/markets/MarketsPage').then(module => ({ default: module.MarketsPage })));
-const AccountsPage = lazy(() => import('./features/accounts/AccountHub').then(module => ({ default: module.AccountHub })));
-const LotCalculatorPage = lazy(() => import('./features/lotCalculator/LotCalculatorPage').then(module => ({ default: module.LotCalculatorPage })));
-const StrategiesPage = lazy(() => import('./features/strategies/StrategiesPage').then(module => ({ default: module.StrategiesPage })));
-const DailyPlanPage = lazy(() => import('./features/dailyPlan/DailyPlanPage').then(module => ({ default: module.DailyPlanPage })));
+const OverviewPage = lazy(() => import('./features/v2/OverviewPage').then(m => ({ default: m.OverviewPage })));
+const Mt5AccountsPage = lazy(() => import('./features/v2/Mt5AccountsPage').then(m => ({ default: m.Mt5AccountsPage })));
+const PlanCalendarPage = lazy(() => import('./features/v2/PlanCalendarPage').then(m => ({ default: m.PlanCalendarPage })));
+const StrategyCardsPage = lazy(() => import('./features/v2/StrategyCardsPage').then(m => ({ default: m.StrategyCardsPage })));
+const LotPage = lazy(() => import('./features/v2/LotPage').then(m => ({ default: m.LotPage })));
+const ShotJournalPage = lazy(() => import('./features/v2/ShotJournalPage').then(m => ({ default: m.ShotJournalPage })));
+const Mt5ChartPage = lazy(() => import('./features/v2/Mt5ChartPage').then(m => ({ default: m.Mt5ChartPage })));
+const NewsPage = lazy(() => import('./features/v2/NewsPage').then(m => ({ default: m.NewsPage })));
 const ArchivePage = lazy(() => import('./features/archive/ArchivePage').then(module => ({ default: module.ArchivePage })));
-const JournalPage = lazy(() => import('./features/journal/JournalPage').then(module => ({ default: module.JournalPage })));
-const CalendarPage = lazy(() => import('./features/calendar/CalendarPage').then(module => ({ default: module.CalendarPage })));
-const ChartPage = lazy(() => import('./features/chart/ChartPage').then(module => ({ default: module.ChartPage })));
-const AnalysisPage = lazy(() => import('./features/analysis/AnalysisPage').then(module => ({ default: module.AnalysisPage })));
-const DashboardPage = lazy(() => import('./features/dashboard/DashboardPage').then(module => ({ default: module.DashboardPage })));
 const DesignPage = import.meta.env.DEV ? lazy(() => import('./features/design/DesignPage').then(module => ({ default: module.DesignPage }))) : null;
 function isDesignPath() { return import.meta.env.DEV && (window.location.pathname === '/design' || window.location.hash === '#/design'); }
 
@@ -30,13 +25,13 @@ export default function App() {
   const { t: shell } = useTranslation('designShell');
   const [design, setDesign] = useState(isDesignPath);
   const page = useAppStore(state => state.page);
-  const FeaturePage = page === 'tradeEntry' ? TradeEntryPage : page === 'riskDesk' ? RiskDeskPage : page === 'markets' ? MarketsPage : page === 'dashboard' ? DashboardPage : page === 'accounts' ? AccountsPage : page === 'lotCalculator' ? LotCalculatorPage : page === 'strategies' ? StrategiesPage : page === 'dailyPlan' ? DailyPlanPage : page === 'archive' ? ArchivePage : page === 'journal' ? JournalPage : page === 'calendar' ? CalendarPage : page === 'chart' ? ChartPage : page === 'analysis' ? AnalysisPage : null;
+  const FeaturePage = page === 'dashboard' ? OverviewPage : page === 'accounts' ? Mt5AccountsPage : page === 'dailyPlan' ? PlanCalendarPage : page === 'strategies' ? StrategyCardsPage : page === 'lotCalculator' ? LotPage : page === 'journal' ? ShotJournalPage : page === 'archive' ? ArchivePage : page === 'chart' ? Mt5ChartPage : page === 'news' ? NewsPage : null;
   const loadStatus = useAppStore(state => state.loadStatus);
   const saveError = useAppStore(state => state.saveError);
   const loadSettings = useAppStore(state => state.loadSettings);
   useEffect(() => { void loadSettings(); }, [loadSettings]);
   useEffect(() => window.desktop.onDesktopEvent(event => {
-    if (event === 'open-analysis') useAppStore.getState().setPage('analysis');
+    if (event === 'open-analysis') useAppStore.getState().setPage('dashboard');
   }), []);
   useEffect(() => {
     const update = () => setDesign(isDesignPath());
@@ -49,7 +44,7 @@ export default function App() {
     <div className="workspace-shell flex h-screen overflow-hidden bg-canvas text-foreground">
       <a href="#main-content" className="sr-only z-50 rounded bg-accent p-3 text-accent-contrast focus:not-sr-only focus:absolute focus:left-4 focus:top-4">{t('shell.skipNavigation')}</a>
       <div className="flex min-w-0 flex-1 flex-col">
-        <Topbar /><ProtectionMonitor/>
+        <Topbar />
       <main id="main-content" data-page={page} tabIndex={-1} className="min-h-0 min-w-0 flex-1 overflow-y-auto outline-none">
         <div className="workspace-content mx-auto max-w-[1680px] px-5 py-6 xl:px-8 xl:py-7">
           {loadStatus === 'loading' && <p role="status" className="mb-6 text-sm text-muted">{t('settings.loading')}</p>}
@@ -61,13 +56,12 @@ export default function App() {
             </div>
           )}
           <WorkspaceHeading design={design} />
-          <div hidden={page !== 'analysis' || design}><Suspense fallback={<Skeleton className="h-56" />}><AnalysisPage /></Suspense></div>
-          {page === 'settings' && !design ? <SettingsPage /> : <Suspense fallback={<div role="status" aria-label={shell('loading')} className="mt-6 grid grid-cols-2 gap-4"><Skeleton className="h-56" /><Skeleton className="h-56" /></div>}>{design && DesignPage ? <DesignPage /> : page !== 'analysis' && FeaturePage && <FeaturePage />}</Suspense>}
+          {page === 'settings' && !design ? <SettingsPage /> : <Suspense fallback={<div role="status" aria-label={shell('loading')} className="mt-6 grid grid-cols-2 gap-4"><Skeleton className="h-56" /><Skeleton className="h-56" /></div>}>{design && DesignPage ? <DesignPage /> : FeaturePage && <FeaturePage />}</Suspense>}
         </div>
       </main>
       </div>
       <Sidebar />
-      <AssistantCompanion />
+      <AiPanel />
     </div>
   );
 }

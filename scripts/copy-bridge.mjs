@@ -12,8 +12,9 @@ for (const name of ['bridge.py', 'requirements.txt']) {
   await copyFile(new URL(`../electron/mt5-bridge/${name}`, import.meta.url), new URL(name, output));
 }
 const voiceOutput = new URL('../dist-electron/electron/voice-bridge/', import.meta.url);
+await rm(voiceOutput, { recursive: true, force: true }); // No files of the removed spoken voice stay in the package.
 await mkdir(voiceOutput, { recursive: true });
-for (const name of ['bridge.py', 'requirements.txt']) {
+for (const name of ['bridge.py', 'learn.py', 'requirements.txt']) {
   await copyFile(new URL(`../electron/voice-bridge/${name}`, import.meta.url), new URL(name, voiceOutput));
 }
 

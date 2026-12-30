@@ -8,6 +8,8 @@ import './controls.css';
 import './journal-theme.css';
 import './workspace-design.css';
 import './features/archive/gallery.css';
+import './workspace-v2.css';
+import './brand-2.css';
 import App from './App';
 import { ThemeProvider } from './theme/ThemeProvider';
 

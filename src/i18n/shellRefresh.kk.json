@@ -4,7 +4,7 @@
   "sidebarAutoHide": "Автоматты жасыру",
   "sidebarPinned": "Мәзір бекітілген",
   "navigationHint": "Жеке жұмыс кеңістігіңіз",
-  "groups": {
+  "groups": { "chart": "График", "news": "Жаңалықтар",
     "overview": "Шолу",
     "planning": "Дайындық",
     "market": "Нарық",

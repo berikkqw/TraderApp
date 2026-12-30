@@ -3,8 +3,10 @@ import type { Language, Settings } from '../../shared/ipc';
 import type { ThemePreference } from '../../shared/settings';
 import i18n from '../i18n';
 
-export const pages = ['tradeEntry', 'dashboard', 'riskDesk', 'markets', 'journal', 'strategies', 'calendar', 'archive', 'chart', 'dailyPlan', 'analysis', 'accounts', 'lotCalculator', 'settings'] as const;
+export const pages = ['tradeEntry', 'dashboard', 'riskDesk', 'markets', 'journal', 'strategies', 'calendar', 'archive', 'chart', 'dailyPlan', 'analysis', 'accounts', 'lotCalculator', 'news', 'settings'] as const;
 export type Page = typeof pages[number];
+/** Pages removed in 2.0; old links and desktop events land on the overview. */
+export const retiredPages = new Set<Page>(['tradeEntry', 'riskDesk', 'markets', 'analysis', 'calendar']);
 export type DashboardRange = 'today' | '7d' | '30d' | 'all';
 
 const sidebarPreferenceKey = 'traderapp.sidebarPinned';
@@ -34,7 +36,7 @@ type AppState = {
 };
 
 export const useAppStore = create<AppState>((set, get) => ({
-  page: 'dashboard',
+  page: 'chart',
   dashboardRange: '30d',
   selectedAccountId: null,
   selectedExchangeId: null,
@@ -43,7 +45,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   loadStatus: 'idle',
   saving: false,
   saveError: false,
-  setPage: page => set({ page }),
+  setPage: page => set({ page: retiredPages.has(page) ? 'dashboard' : page }),
   setDashboardRange: dashboardRange => set({ dashboardRange }),
   setSelectedAccountId: selectedAccountId => set({ selectedAccountId, selectedExchangeId: null }),
   setSelectedExchangeId: selectedExchangeId => set({ selectedExchangeId, selectedAccountId: null }),

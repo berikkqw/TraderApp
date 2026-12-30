@@ -41,7 +41,11 @@ export interface BridgeContract {
   positions: { request: undefined; response: Mt5Position[] };
   history_deals: { request: { from: string; to: string }; response: Mt5Deal[] };
   disconnect: { request: undefined; response: null };
+  /** Read-only candles from the terminal that is already open and logged in. Times are UTC seconds. */
+  rates: { request: { symbol: string; timeframe: 'M1' | 'M5' | 'M15' | 'H1' | 'H4' | 'D1'; from: number; to: number }; response: Mt5Rates };
 }
+export interface Mt5Candle { time: number; open: number; high: number; low: number; close: number; volume: number }
+export interface Mt5Rates { symbol: string; offset: number; offsetSource: string; rows: Mt5Candle[] }
 export interface BrokerConnectionInfo {
   login: string; server: string; currency: AccountCurrency; type: AccountType;
   balanceMinor: number; equityMinor: number; readOnly: boolean | null;

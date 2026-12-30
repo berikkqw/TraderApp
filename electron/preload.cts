@@ -22,6 +22,8 @@ if (!applyStartupTheme()) {
 
 // Sandboxed preload stays CommonJS and only loads Electron at runtime.
 const allowedChannels: IpcChannel[] = [
+  'workspace:notes', 'workspace:note-save', 'workspace:cards', 'workspace:card-save', 'workspace:card-delete', 'workspace:pick-video',
+  'workspace:shots', 'workspace:shot-save', 'workspace:shot-delete', 'workspace:mistakes', 'ai:status', 'ai:ask', 'voice:status', 'voice:setup', 'voice:hear', 'voice:microphone', 'mt5:candles', 'mt5:drawings-load', 'mt5:drawings-save', 'skills:create', 'skills:draft-save', 'skills:draft-discard', 'voice:cloud-status', 'voice:cloud-key', 'market-news:list', 'skills:list', 'skills:get', 'skills:status', 'skills:cancel', 'skills:toggle', 'skills:delete', 'skills:learn', 'skills:export', 'workspace:mistake-save', 'workspace:mistake-delete',
   'mobile:status', 'mobile:start', 'mobile:stop',
   'update:status', 'update:check', 'update:download', 'update:install',
   'paper:status', 'paper:control',
@@ -64,6 +66,12 @@ const api: DesktopApi = {
     };
     ipcRenderer.on('desktop:event', listener);
     return () => { ipcRenderer.removeListener('desktop:event', listener); };
+  },
+  onVoiceHotkey: callback => {
+    if (typeof callback !== 'function') throw new Error('Invalid voice listener');
+    const listener = () => callback();
+    ipcRenderer.on('voice:hotkey', listener);
+    return () => { ipcRenderer.removeListener('voice:hotkey', listener); };
   },
   onChartEvent: callback => {
     if (typeof callback !== 'function') throw new Error('Invalid chart listener');

@@ -496,7 +496,7 @@
     "skipNavigation": "Мазмұнға өту",
     "pageSubtitle": "Сабырлы және жүйелі саудаға арналған кеңістік."
   },
-  "navigation": {
+  "navigation": { "news": "Жаңалықтар",
     "dashboard": "Шолу",
     "journal": "Журнал",
     "strategies": "Стратегиялар",

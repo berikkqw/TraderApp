@@ -10,7 +10,7 @@ import { ArchiveFilters } from './ArchiveFilters';
 import { ArchiveTable } from './ArchiveTable';
 import { ArchiveSummary, ArchiveAnalytics } from './ArchiveAnalytics';
 import { ArchiveDetail } from './ArchiveDetail';
-import { ArchiveErrorNotice, secondaryClass, useArchiveAction, utcLabel } from './common';
+import { ArchiveErrorNotice, secondaryClass, useArchiveAction } from './common';
 import { useNavigationStore } from '../../store/navigation';
 
 const initialQuery: ArchiveQuery = { filters: { ...emptyArchiveFilters }, sortBy: 'date', sortDirection: 'desc', page: 1, pageSize: 25, trendPeriod: 'week' };
@@ -45,11 +45,10 @@ export function ArchivePage() {
   const busy = loading || action.busy;
   return <div className="mt-7 space-y-6" data-testid="archive-page">
     <div className="flex flex-wrap items-center justify-between gap-4"><div className="prism-segmented" role="tablist" aria-label={t('navigation.archive')}>{(['trades', 'analytics'] as const).map(item => <Button variant="ghost" type="button" role="tab" id={`archive-tab-${item}`} aria-selected={tab === item} aria-controls="archive-panel" tabIndex={tab === item ? 0 : -1} key={item} data-testid={`archive-tab-${item}`} onClick={() => setTab(item)} onKeyDown={event => { if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') { event.preventDefault(); const next = item === 'trades' ? 'analytics' : 'trades'; setTab(next); document.getElementById(`archive-tab-${next}`)?.focus(); } }} className={`prism-segment !border-transparent px-4 py-2.5 text-sm ${tab === item ? '!bg-accent !text-accent-contrast' : 'text-muted'}`}>{t(`archive.${item}Tab`)}</Button>)}</div><div className="flex gap-2"><Button type="button" disabled={busy} onClick={() => void load()} className={secondaryClass}>{t('archive.refresh')}</Button><Button type="button" data-testid="archive-export" disabled={busy || !snapshot?.total} onClick={() => void exportCsv()} className={secondaryClass}>{t(action.busy ? 'archive.exporting' : 'archive.export')}</Button></div></div>
-    <p className="text-xs leading-5 text-muted">{t('archive.exportHint')}</p>{exported !== null && <p role="status" className="text-sm text-accent">{t('archive.exported', { count: exported })}</p>}<ArchiveErrorNotice error={action.error ?? error} />
+    {exported !== null && <p role="status" className="text-sm text-accent">{t('archive.exported', { count: exported })}</p>}<ArchiveErrorNotice error={action.error ?? error} />
     {loading && <div role="status" className="space-y-3"><span className="sr-only">{t('archive.loading')}</span><Skeleton className="!h-5 !w-44" /><Skeleton className="!h-24" /></div>}{error && <Button type="button" disabled={loading} onClick={() => void load()} className={secondaryClass}>{t('archive.retry')}</Button>}
     {snapshot && <>
       <ArchiveFilters key={JSON.stringify(query.filters)} compact={tab==='trades'&&view==='gallery'} value={query.filters} options={snapshot.options} offset={snapshot.sessions.utcOffsetMinutes} busy={busy} onApply={filters => changeQuery({ ...query, filters, page: 1 })} />
-      <p className="text-xs leading-5 text-muted">{t('archive.filterScope')} · {utcLabel(snapshot.sessions.utcOffsetMinutes)}</p>
       {!error && <>{(view==='list'||tab==='analytics')&&<div aria-busy={loading} className={loading ? 'opacity-50' : ''}><ArchiveSummary performance={snapshot.performance} /></div>}
       <div id="archive-panel" role="tabpanel" aria-labelledby={`archive-tab-${tab}`} aria-busy={loading} className={loading ? 'pointer-events-none opacity-50' : ''}>{tab === 'trades' ? <>
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3"><SegmentedControl<'gallery'|'list'> value={view} onChange={chooseView} options={[{value:'gallery',label:<><LayoutGrid size={14}/>{labels.gallery}</>},{value:'list',label:<><List size={14}/>{labels.list}</>}]}/><span className="text-xs text-muted">{t('archive.totalRows',{count:snapshot.total})}</span></div>

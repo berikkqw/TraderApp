@@ -28,20 +28,24 @@ interface Props {
   onDelete: () => void;
   analysisOverlays?: StrategyChartOverlays[];
   appearance?: { type: 'candles' | 'line'; up: string; down: string };
+  /** Overlay lines such as moving averages and Bollinger bands. */
+  indicators?: ChartIndicatorLine[];
 }
+export interface ChartIndicatorLine { id: string; color: string; width?: number; dashed?: boolean; points: { time: number; value: number }[] }
 type ChartApi = { chart: IChartApi; series: ISeriesApi<'Candlestick'>; alive: boolean };
 type Drag = { drawing: ChartDrawing; start: DrawingPoint; points: DrawingPoint[]; changed: boolean };
 const sessionColors = { asia: 'var(--color-blue)', london: 'var(--color-purple)', newYork: 'var(--color-warning)' };
 
 function pricePrecision(candles: Candle[]) {
-  return Math.min(16, Math.max(2, ...candles.slice(-100).flatMap(candle => [candle.open, candle.high, candle.low, candle.close]).map(price => {
-    const [mantissa, exponent = '0'] = String(price).toLowerCase().split('e');
+  return Math.min(8, Math.max(2, ...candles.slice(-100).flatMap(candle => [candle.open, candle.high, candle.low, candle.close]).map(price => {
+    // Round away float noise (1.2810000000000002) before counting decimals.
+    const [mantissa, exponent = '0'] = String(Number(price.toPrecision(10))).toLowerCase().split('e');
     const decimals = mantissa.includes('.') ? mantissa.split('.')[1].length : 0;
     return Math.max(0, decimals - Number(exponent));
   })));
 }
 
-export function ChartCanvas({ candles, interval, drawings, trades, sessions, showSessions, tool, selected, busy, onSelect, onCreate, onMove, onDelete, analysisOverlays = [], appearance }: Props) {
+export function ChartCanvas({ candles, interval, drawings, trades, sessions, showSessions, tool, selected, busy, onSelect, onCreate, onMove, onDelete, analysisOverlays = [], appearance, indicators = [] }: Props) {
   const { t } = useTranslation();
   const theme = useChartTheme();
   const host = useRef<HTMLDivElement>(null);
@@ -102,6 +106,16 @@ export function ChartCanvas({ candles, interval, drawings, trades, sessions, sho
       api.chart.timeScale().setVisibleLogicalRange({ from: Math.max(0, candles.length - 120), to: candles.length + 5 });
     }
   }, [api, candles]);
+
+  useEffect(() => {
+    if (!api?.alive || !indicators.length) return;
+    const series = indicators.map(line => {
+      const s = api.chart.addSeries(LineSeries, { color: line.color, lineWidth: (line.width ?? 2) as 1 | 2 | 3 | 4, lineStyle: line.dashed ? LineStyle.Dashed : LineStyle.Solid, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false });
+      s.setData(line.points.map(p => ({ time: p.time as UTCTimestamp, value: p.value })));
+      return s;
+    });
+    return () => { if (api.alive) for (const s of series) api.chart.removeSeries(s); };
+  }, [api, indicators]);
 
   useEffect(() => {
     if (!api?.alive) return;

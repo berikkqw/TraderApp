@@ -1,4 +1,5 @@
 import { spawn, type ChildProcess } from 'node:child_process';
+import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { brokerErrorCodes, type BridgeContract } from '../shared/mt5.js';
 import { unpackedResourcePath } from './packaged-path.js';
@@ -12,7 +13,7 @@ const startupTimeoutMs = 10_000;
 const requestTimeoutMs = 45_000;
 const maxResponseBytes = 16 * 1024 * 1024;
 const maxRequestBytes = 64 * 1024;
-const commands = new Set<keyof BridgeContract>(['connect', 'account_info', 'positions', 'history_deals', 'disconnect']);
+const commands = new Set<keyof BridgeContract>(['connect', 'account_info', 'positions', 'history_deals', 'disconnect', 'rates']);
 const knownErrors = new Set<string>(brokerErrorCodes);
 const bridgePath = unpackedResourcePath(fileURLToPath(new URL('./mt5-bridge/bridge.py', import.meta.url)));
 
@@ -30,6 +31,10 @@ function stringField(row: Record<string, unknown>, field: string, limit: number)
 }
 function validResult(command: keyof BridgeContract, result: unknown): boolean {
   if (command === 'disconnect') return result === null;
+  if (command === 'rates') {
+    return record(result) && stringField(result, 'symbol', 64) && Array.isArray(result.rows) && result.rows.length <= 5000
+      && result.rows.every((row) => record(row) && numberFields(row, ['time', 'open', 'high', 'low', 'close', 'volume']));
+  }
   if (command === 'connect' || command === 'account_info') {
     return record(result) && identifier(result.login) && result.login !== '0'
       && stringField(result, 'server', 200) && stringField(result, 'currency', 16)
@@ -59,8 +64,9 @@ function start(executable: string, prefix: string[]): Promise<Mt5Client> {
   return new Promise((resolve, reject) => {
     let child: ChildProcess;
     try {
+      // cwd outside the install folder, so a running bridge never blocks an app update.
       child = spawn(executable, [...prefix, '-u', '-X', 'utf8', bridgePath], {
-        shell: false, windowsHide: true, stdio: ['pipe', 'pipe', 'ignore'],
+        shell: false, windowsHide: true, stdio: ['pipe', 'pipe', 'ignore'], cwd: tmpdir(),
       });
     } catch {
       reject(new Error('MT5_PYTHON_MISSING'));

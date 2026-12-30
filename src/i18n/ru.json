@@ -496,7 +496,7 @@
     "skipNavigation": "Перейти к содержимому",
     "pageSubtitle": "Всё для спокойной и последовательной торговли."
   },
-  "navigation": {
+  "navigation": { "news": "Новости",
     "dashboard": "Обзор",
     "journal": "Журнал",
     "strategies": "Стратегии",

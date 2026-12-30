@@ -1,18 +1,11 @@
 import { UpdateSettings } from './UpdateSettings';
-import { MobileConnectionSettings } from './MobileConnectionSettings';
 import { useTranslation } from 'react-i18next';
 import type { Language } from '../../shared/ipc';
 import { useAppStore } from '../store/app';
-import { DisciplineSettings } from './dailyPlan/DisciplineSettings';
-import { MistakesSettings } from './archive/MistakesSettings';
-import { SessionSettings } from './archive/SessionSettings';
-import { ForexSettings } from './chart/ForexSettings';
 import { Card, Select } from '../components/ui';
 import { ThemeSelect } from '../components/ThemeSelect';
-import { AssistantSettings } from './assistant/AssistantCompanion';
-import { TelegramSettings } from './analysis/TelegramSettings';
-import { LicenseSettings } from './LicenseSettings';
-import { PaperBotPanel } from './PaperBotPanel';
+import { DeveloperCard } from './DeveloperCard';
+import { VoiceSettings } from './VoiceSettings';
 
 export function SettingsPage() {
   const { t } = useTranslation();
@@ -57,7 +50,7 @@ export function SettingsPage() {
         <p id="language-status" role="status" className="text-xs text-muted">{saving ? t('settings.saving') : t('settings.autoSave')}</p>
         {saveError && <p role="alert" className="mt-2 text-sm text-loss">{t('settings.saveError')}</p>}
       </div>
-    </Card><UpdateSettings /><MobileConnectionSettings /><PaperBotPanel /><LicenseSettings /><TelegramSettings /><AssistantSettings /><DisciplineSettings /><SessionSettings /><ForexSettings /><MistakesSettings /></>
+    </Card><VoiceSettings /><UpdateSettings /><DeveloperCard /></>
   );
 }
 

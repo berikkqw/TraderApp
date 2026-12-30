@@ -496,7 +496,7 @@
     "skipNavigation": "Skip to content",
     "pageSubtitle": "Plan, record and review your trading."
   },
-  "navigation": {
+  "navigation": { "news": "News",
     "dashboard": "Overview",
     "journal": "Journal",
     "strategies": "Strategies",
@@ -1755,7 +1755,7 @@
     "sidebarAutoHide": "Auto-hide",
     "sidebarPinned": "Pinned",
     "navigationHint": "Your workspace",
-    "groups": {
+    "groups": { "chart": "Chart", "news": "News",
       "overview": "Overview",
       "planning": "Preparation",
       "market": "Market",

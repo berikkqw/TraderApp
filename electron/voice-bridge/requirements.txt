@@ -1,2 +1,4 @@
 faster-whisper==1.2.1
 av==16.0.1
+yt-dlp[default]>=2025.11.12
+pillow>=10.0

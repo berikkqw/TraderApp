@@ -1,4 +1,4 @@
-export const whisperModels = ['base', 'small'] as const;
+export const whisperModels = ['base', 'small', 'large-v3-turbo'] as const;
 export type WhisperModel = typeof whisperModels[number];
 export type LocalChatModel = 'qwen3:4b';
 export type LocalAIRequest = { action: 'status' | 'install' | 'download' | 'pull' | 'cancel'; model: WhisperModel; chatModel?:LocalChatModel };

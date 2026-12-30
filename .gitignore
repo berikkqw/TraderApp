@@ -42,3 +42,11 @@ Build-*.cmd
 build-*.log
 sites/traderapp-mobile/
 Publish-*.cmd
+# Local checks and one-off helper files
+AI-Check.cmd
+ai-*-prompt.txt
+Voice-Check*.cmd
+voice-check*.ps1
+voice_check*.py
+youtube_diag.py
+Install-*.cmd
