@@ -7,7 +7,7 @@ import { verifyUpdateManifest, newerVersion } from './update-manifest';
 import { AppUpdates } from './app-updates';
 const keys=generateKeyPairSync('ed25519');const publicKey=keys.publicKey.export({type:'spki',format:'pem'}).toString();
 const archive=Buffer.from('fixture update');
-const manifest={product:'com.traderapp.desktop',version:'0.6.31',platform:'win32-x64',url:'https://github.com/berikkqw/TraderApp-releases/releases/download/v0.6.31/TraderApp-0.6.31-Windows-x64.zip',sha256:createHash('sha256').update(archive).digest('hex'),bytes:archive.length,publishedAt:'2026-11-26T00:00:00Z'};
+const manifest={product:'com.traderapp.desktop',version:'0.6.31',platform:'win32-x64',url:'https://github.com/berikkqw/TraderApp/releases/download/v0.6.31/TraderApp-0.6.31-Windows-x64.zip',sha256:createHash('sha256').update(archive).digest('hex'),bytes:archive.length,publishedAt:'2026-11-26T00:00:00Z'};
 function envelope(value=manifest,prefix='TU1.') {const payload=Buffer.from(JSON.stringify(value)).toString('base64url');return JSON.stringify({payload,signature:sign(null,Buffer.from(prefix+payload),keys.privateKey).toString('base64url')});}
 describe('signed update metadata',()=>{
   it('authenticates the release and rejects changed data or license signatures',()=>{expect(verifyUpdateManifest(envelope(),publicKey)).toEqual(manifest);const raw=JSON.parse(envelope());raw.payload=Buffer.from(JSON.stringify({...manifest,version:'9.0.0'})).toString('base64url');expect(()=>verifyUpdateManifest(JSON.stringify(raw),publicKey)).toThrow('invalid');expect(()=>verifyUpdateManifest(envelope(manifest,'TA1.'),publicKey)).toThrow('invalid');});

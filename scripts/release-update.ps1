@@ -28,11 +28,11 @@ if($LASTEXITCODE -ne 0){throw 'Manifest signing failed'}
 $hash=(Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash
 Set-Content -LiteralPath "$zip.sha256" -Value "$hash  $(Split-Path -Leaf $zip)" -Encoding ascii
 if($Publish){
-  & gh release create "v$Version" $manifest "$zip.sha256" --repo berikkqw/TraderApp-releases --title "TraderApp $Version" --notes-file scripts/update-README_KK.txt --draft
+  & gh release create "v$Version" $manifest "$zip.sha256" --repo berikkqw/TraderApp --title "TraderApp $Version" --notes-file scripts/update-README_KK.txt --draft
   if($LASTEXITCODE -ne 0){throw 'GitHub draft failed'}
-  & gh release upload "v$Version" $zip --repo berikkqw/TraderApp-releases
+  & gh release upload "v$Version" $zip --repo berikkqw/TraderApp
   if($LASTEXITCODE -ne 0){throw 'Archive upload failed; draft was not published'}
-  & gh release edit "v$Version" --repo berikkqw/TraderApp-releases --draft=false --latest
+  & gh release edit "v$Version" --repo berikkqw/TraderApp --draft=false --latest
   if($LASTEXITCODE -ne 0){throw 'GitHub publication failed'}
 }
 Write-Output "Prepared signed update $Version. Publish=$Publish"

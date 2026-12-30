@@ -12,7 +12,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 if(process.argv[2]==='child'){
   const base=process.argv[3],userData=path.join(base,'profile'),bytes=await readFile(path.join(base,'fixture.zip'));
   const keys=generateKeyPairSync('ed25519');
-  const manifest={product:'com.traderapp.desktop',version:'0.6.30',platform:'win32-x64',url:'https://github.com/berikkqw/TraderApp-releases/releases/download/v0.6.30/TraderApp-0.6.30-Windows-x64.zip',sha256:createHash('sha256').update(bytes).digest('hex'),bytes:bytes.length,publishedAt:new Date().toISOString()};
+  const manifest={product:'com.traderapp.desktop',version:'0.6.30',platform:'win32-x64',url:'https://github.com/berikkqw/TraderApp/releases/download/v0.6.30/TraderApp-0.6.30-Windows-x64.zip',sha256:createHash('sha256').update(bytes).digest('hex'),bytes:bytes.length,publishedAt:new Date().toISOString()};
   const payload=Buffer.from(JSON.stringify(manifest)).toString('base64url');
   const envelope=JSON.stringify({payload,signature:sign(null,Buffer.from('TU1.'+payload),keys.privateKey).toString('base64url')});
   const db=new Database(path.join(userData,'traderapp.sqlite'));db.exec("CREATE TABLE accounts(name TEXT);INSERT INTO accounts VALUES('keep me')");

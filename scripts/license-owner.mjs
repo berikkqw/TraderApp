@@ -51,7 +51,7 @@ try {
     if (!data.length || data.length > 512*1024*1024) throw new Error('Invalid update package size');
     const key=privateKey();
     if (createPublicKey(key).export({format:'pem',type:'spki'}).toString()!==readFileSync(publicFile,'utf8')) throw new Error('Issuer mismatch');
-    const manifest={product:'com.traderapp.desktop',version,platform:'win32-x64',url:`https://github.com/berikkqw/TraderApp-releases/releases/download/v${version}/TraderApp-${version}-Windows-x64.zip`,sha256:createHash('sha256').update(data).digest('hex'),bytes:data.length,publishedAt:new Date().toISOString()};
+    const manifest={product:'com.traderapp.desktop',version,platform:'win32-x64',url:`https://github.com/berikkqw/TraderApp/releases/download/v${version}/TraderApp-${version}-Windows-x64.zip`,sha256:createHash('sha256').update(data).digest('hex'),bytes:data.length,publishedAt:new Date().toISOString()};
     const payload=Buffer.from(JSON.stringify(manifest)).toString('base64url');
     writeNew(path.resolve(output),JSON.stringify({payload,signature:sign(null,Buffer.from(`TU1.${payload}`),key).toString('base64url')},null,2)+'\n');
     console.log('Signed update manifest created. Private signing key was not exported.');

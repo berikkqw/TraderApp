@@ -1,10 +1,10 @@
-# TraderApp 2.0.0
+# TraderApp 2.0.1
 
 Windows-қа арналған трейдер журналы: MetaTrader 5 графигі, қадамдап анализ жасау, сауда жоспары, журнал және Claude көмекшісі бір терезеде. Программа мәміле ашпайды және сату-сатып алу кеңесін бермейді.
 
 **Автор:** Қалдарбек Берік Мұратұлы / Kaldarbek Berik Muratuly
 
-[**Жүктеу: TraderApp-2.0.0-x64-Setup.exe**](https://github.com/berikkqw/TraderApp/releases/latest)
+[**Жүктеу: TraderApp-2.0.1-x64-Setup.exe**](https://github.com/berikkqw/TraderApp/releases/latest)
 
 ![MT5 графигі мен бес қадамдық анализ](docs/images/chart-guide.png)
 
@@ -23,7 +23,7 @@ Windows-қа арналған трейдер журналы: MetaTrader 5 гра
 
 ## Орнату
 
-1. [Releases](https://github.com/berikkqw/TraderApp/releases/latest) бетінен `TraderApp-2.0.0-x64-Setup.exe` файлын жүктеп, іске қос.
+1. [Releases](https://github.com/berikkqw/TraderApp/releases/latest) бетінен `TraderApp-2.0.1-x64-Setup.exe` файлын жүктеп, іске қос.
 2. Программа әр компьютерге жеке лицензия сұрайды. Экрандағы құрылғы кодын авторға жібер, келген `.traderlicense` файлын таңда. Толығы: [LICENSING.md](docs/LICENSING.md).
 3. График пен шоттар үшін ашық MetaTrader 5, 64 биттік Python және `MetaTrader5` пакеті керек: `pip install -r electron/mt5-bridge/requirements.txt`.
 4. Claude үшін компьютерде Claude Code орнатылып, өз аккаунтыңмен кірілген болуы керек.

@@ -4,7 +4,7 @@ import {readFileSync,statSync} from 'node:fs';
 import path from 'node:path';
 import {fileHash} from '../dist-electron/electron/app-updates.js';
 const version=JSON.parse(readFileSync('package.json','utf8')).version;
-const repo='berikkqw/TraderApp-releases',name=`TraderApp-${version}-Windows-x64.zip`,archive=path.resolve('release',name);
+const repo='berikkqw/TraderApp',name=`TraderApp-${version}-Windows-x64.zip`,archive=path.resolve('release',name);
 const release=JSON.parse(execFileSync('gh',['api',`repos/${repo}/releases?per_page=20`],{encoding:'utf8',windowsHide:true})).find(r=>r.tag_name===`v${version}`);
 if(!release?.draft)throw new Error('Only upload to an existing draft');
 const previous=release.assets.find(a=>a.name===name);

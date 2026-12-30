@@ -1,4 +1,4 @@
-export const updateRepository = 'berikkqw/TraderApp-releases';
+export const updateRepository = 'berikkqw/TraderApp';
 export const updateManifestUrl = `https://github.com/${updateRepository}/releases/latest/download/traderapp-update.json`;
 export interface UpdateManifest { product: 'com.traderapp.desktop'; version: string; platform: 'win32-x64'; url: string; sha256: string; bytes: number; publishedAt: string }
 export interface UpdateState {
